@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Contracts\SmsGateway;
 use App\Enums\RoleName;
 use App\Models\Allergy;
 use App\Models\AllergyType;
@@ -48,6 +49,9 @@ use App\Models\ScheduleItem;
 use App\Models\ScheduleTemplate;
 use App\Models\ScheduleTemplateItem;
 use App\Models\ServiceType;
+use App\Models\SmsDeliveryReceipt;
+use App\Models\SmsInboundMessage;
+use App\Models\SmsMessage;
 use App\Models\StaffAssignment;
 use App\Models\StaffCadre;
 use App\Models\StaffDocument;
@@ -60,14 +64,17 @@ use App\Models\Vaccine;
 use App\Models\Visit;
 use App\Models\VisitDangerSign;
 use App\Models\WeeklyTip;
+use App\Notifications\Channels\SmsChannel;
 use App\Policies\LookupPolicy;
 use App\Policies\RolePolicy;
 use App\Services\LookupService;
 use App\Services\Settings;
+use App\Sms\Gateways\FakeSmsGateway;
 use App\Support\LookupRegistry;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Permission\Models\Role;
@@ -76,12 +83,24 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        $this->app->singleton(FakeSmsGateway::class);
+
+        $this->app->singleton(SmsGateway::class, function ($app): SmsGateway {
+            $driver = (string) config('sms.driver', 'log');
+            $class = config('sms.drivers.'.$driver.'.class');
+            if (! is_string($class) || ! class_exists($class)) {
+                $class = config('sms.drivers.log.class');
+            }
+
+            return $app->make($class);
+        });
     }
 
     public function boot(): void
     {
         Paginator::useBootstrapFive();
+
+        Notification::extend('sms', fn ($app) => $app->make(SmsChannel::class));
 
         Gate::before(function (User $user, string $ability): ?bool {
             return $user->hasRole(RoleName::SuperAdmin) ? true : null;
@@ -152,6 +171,9 @@ class AppServiceProvider extends ServiceProvider
             'referral' => Referral::class,
             'missed_visit_followup' => MissedVisitFollowup::class,
             'followup_attempt' => FollowupAttempt::class,
+            'sms_message' => SmsMessage::class,
+            'sms_delivery_receipt' => SmsDeliveryReceipt::class,
+            'sms_inbound_message' => SmsInboundMessage::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {

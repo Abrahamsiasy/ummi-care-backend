@@ -221,4 +221,14 @@ class Mother extends Model
         return $this->belongsToMany(User::class, 'mother_midwife_assignments', 'mother_id', 'midwife_id')
             ->wherePivotNull('unassigned_at');
     }
+
+    public function smsMessages(): HasMany
+    {
+        return $this->hasMany(SmsMessage::class);
+    }
+
+    public function smsInboundMessages(): HasMany
+    {
+        return $this->hasMany(SmsInboundMessage::class);
+    }
 }

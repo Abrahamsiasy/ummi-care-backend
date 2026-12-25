@@ -253,7 +253,10 @@
             @include('visits._tab', ['visits' => $visits, 'createParams' => ['mother_id' => $mother->id]])
         @endif
         @if ($tab === 'messages')
-            <p>{{ __('mothers.later_module') }}</p>
+            @include('sms._mother_tab', [
+                'smsMessages' => $smsMessages,
+                'inboundMessages' => $inboundMessages,
+            ])
         @endif
 
         @if ($tab === 'activity')

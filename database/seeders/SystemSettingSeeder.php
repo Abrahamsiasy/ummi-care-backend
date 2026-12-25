@@ -74,6 +74,7 @@ class SystemSettingSeeder extends Seeder
             'sms.fallback_to_english' => [SettingType::Bool, 'sms', 'Use English when a translation is missing.'],
             'sms.tips_pregnancy_from_week' => [SettingType::Int, 'sms', 'First pregnancy week for tips.'],
             'sms.tips_baby_to_week' => [SettingType::Int, 'sms', 'Last baby week for tips.'],
+            'sms.project_phone' => [SettingType::String, 'sms', 'Project phone shown in SMS templates.'],
             'schedule.pnc_after_early_loss' => [SettingType::Bool, 'schedule', 'Create postnatal checks after an early loss.'],
             'privacy.withdrawn_review_days' => [SettingType::Int, 'privacy', 'Days to review withdrawn consent.'],
             'api.min_app_version' => [SettingType::String, 'api', 'Minimum accepted app version.'],

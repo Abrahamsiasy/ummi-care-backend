@@ -21,6 +21,8 @@ use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\ScheduleTemplateController;
+use App\Http\Controllers\SmsMessageController;
+use App\Http\Controllers\SmsWebhookController;
 use App\Http\Controllers\StaffAssignmentController;
 use App\Http\Controllers\StaffController;
 use App\Http\Controllers\StaffDocumentController;
@@ -28,6 +30,9 @@ use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\VisitController;
 use App\Http\Controllers\WeeklyTipController;
 use Illuminate\Support\Facades\Route;
+
+Route::post('/webhooks/sms/{driver}', [SmsWebhookController::class, 'receipt']);
+Route::post('/webhooks/sms/{driver}/inbound', [SmsWebhookController::class, 'inbound']);
 
 Route::get('/', function () {
     return auth()->check()
@@ -138,6 +143,10 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/followups', [FollowupController::class, 'index'])->name('followups.index');
     Route::post('/followups/{followup}/attempts', [FollowupController::class, 'storeAttempt'])->name('followups.attempt');
     Route::post('/followups/{followup}/close', [FollowupController::class, 'close'])->name('followups.close');
+
+    Route::get('/sms', [SmsMessageController::class, 'index'])->name('sms.index');
+    Route::get('/sms/{smsMessage}', [SmsMessageController::class, 'show'])->name('sms.show');
+    Route::post('/mothers/{mother}/sms', [SmsMessageController::class, 'storeManual'])->name('mothers.sms.store');
 
     Route::get('/schedules/worklist', [ScheduleController::class, 'worklist'])->name('schedules.worklist');
     Route::get('/schedules/pending', [ScheduleController::class, 'pending'])->name('schedules.pending');

@@ -102,6 +102,7 @@ class Settings
             'sms.fallback_to_english' => true,
             'sms.tips_pregnancy_from_week' => 12,
             'sms.tips_baby_to_week' => 52,
+            'sms.project_phone' => '',
             'schedule.pnc_after_early_loss' => true,
             'privacy.withdrawn_review_days' => 30,
             'api.min_app_version' => '1.0.0',

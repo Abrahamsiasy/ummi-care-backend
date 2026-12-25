@@ -18,6 +18,8 @@ use App\Models\Facility;
 use App\Models\Language;
 use App\Models\MedicationCatalog;
 use App\Models\Mother;
+use App\Models\SmsInboundMessage;
+use App\Models\SmsMessage;
 use App\Models\User;
 use App\Models\Vaccine;
 use App\Models\Visit;
@@ -179,6 +181,8 @@ class MotherController extends Controller
             'preview' => $mother->activePregnancy ? $this->later->previewSchedule($mother->activePregnancy) : [],
             'scheduleItems' => $tab === 'schedule' ? $this->schedules->forSubject($mother) : collect(),
             'visits' => $tab === 'visits' ? Visit::query()->where('mother_id', $mother->id)->where('subject_type', 'mother')->with(['scheduleItem', 'performedBy'])->latest('visit_date')->get() : collect(),
+            'smsMessages' => $tab === 'messages' ? SmsMessage::query()->where('mother_id', $mother->id)->latest('id')->get() : collect(),
+            'inboundMessages' => $tab === 'messages' ? SmsInboundMessage::query()->where('mother_id', $mother->id)->latest('id')->get() : collect(),
             'schedulePending' => $mother->pregnancies->contains(fn ($pregnancy) => $pregnancy->schedule_status?->value === 'pending'),
             'conditionTypes' => ConditionType::query()->where('is_active', true)->orderBy('name')->get(),
             'allergyTypes' => AllergyType::query()->where('is_active', true)->orderBy('name')->get(),

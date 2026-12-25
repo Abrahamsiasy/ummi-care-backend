@@ -74,6 +74,14 @@
                         </a>
                     </li>
                 @endcan
+                @can('messages.view_log')
+                    <li class="nav-item">
+                        <a href="{{ route('sms.index') }}" class="nav-link {{ request()->routeIs('sms.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-chat-dots"></i>
+                            <p>{{ __('sms.log') }}</p>
+                        </a>
+                    </li>
+                @endcan
                 @can('babies.view')
                     <li class="nav-item">
                         <a href="{{ route('babies.index') }}" class="nav-link {{ request()->routeIs('babies.*') ? 'active' : '' }}">

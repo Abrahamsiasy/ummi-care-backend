@@ -19,4 +19,5 @@ return [
     'confirm_delete' => 'Are you sure you want to delete this record?',
     'footer' => 'Ummi Care',
     'home' => 'Home',
+    'messages' => 'Messages',
 ];

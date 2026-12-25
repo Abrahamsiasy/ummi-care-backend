@@ -100,4 +100,9 @@ class User extends Authenticatable
 
         return $this->name;
     }
+
+    public function routeNotificationForSms(): ?string
+    {
+        return $this->phone;
+    }
 }

@@ -7,15 +7,17 @@ use App\Models\Mother;
 use App\Models\Pregnancy;
 use App\Services\SchedulePreviewService;
 use App\Services\ScheduleService;
+use App\Services\SmsService;
 
 /**
- * Module 6 fills schedule cancel and preview. Module 8 still owns SMS cancel.
+ * Module 6 fills schedule cancel and preview. Module 8 cancels queued SMS.
  */
 class LaterModuleHooks
 {
     public function __construct(
         private ScheduleService $schedules,
         private SchedulePreviewService $preview,
+        private SmsService $sms,
     ) {}
 
     public function cancelOpenScheduleItems(Mother $mother, string $reason): void
@@ -25,7 +27,7 @@ class LaterModuleHooks
 
     public function cancelQueuedSms(Mother $mother): void
     {
-        // Module 8 cancels queued SMS.
+        $this->sms->cancelQueuedForMother($mother);
     }
 
     /**

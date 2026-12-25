@@ -53,6 +53,13 @@ class MotherPolicy
         return $user->can('health.view_sensitive') && $mother->isVisibleTo($user);
     }
 
+    public function sendManual(User $user, Mother $mother): bool
+    {
+        return $user->can('messages.view_log')
+            && $user->can('health.record')
+            && $mother->isVisibleTo($user);
+    }
+
     public function overrideRiskNormal(User $user, Mother $mother): bool
     {
         return $this->recordHealth($user, $mother)

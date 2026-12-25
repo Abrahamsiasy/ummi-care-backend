@@ -67,3 +67,21 @@ Schedule::command('referrals:check-overdue')
     ->timezone(config('app.display_timezone', 'Africa/Juba'))
     ->withoutOverlapping()
     ->onOneServer();
+
+Schedule::command('sms:queue-reminders')
+    ->dailyAt('06:00')
+    ->timezone(config('app.display_timezone', 'Africa/Juba'))
+    ->withoutOverlapping()
+    ->onOneServer();
+
+Schedule::command('sms:queue-weekly-tips')
+    ->dailyAt('06:15')
+    ->timezone(config('app.display_timezone', 'Africa/Juba'))
+    ->withoutOverlapping()
+    ->onOneServer();
+
+Schedule::command('sms:dispatch')
+    ->everyFiveMinutes()
+    ->timezone(config('app.display_timezone', 'Africa/Juba'))
+    ->withoutOverlapping()
+    ->onOneServer();
