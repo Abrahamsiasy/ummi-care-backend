@@ -1,7 +1,26 @@
+@php
+    $settingsLinks = [
+        ['can' => 'areas.manage', 'route' => 'settings.areas.index', 'label' => __('settings.areas'), 'match' => 'settings.areas.*'],
+        ['can' => 'facilities.manage', 'route' => 'settings.facilities.index', 'label' => __('settings.clinics'), 'match' => 'settings.facilities.*'],
+        ['can' => 'partners.manage', 'route' => 'settings.partners.index', 'label' => __('settings.partners'), 'match' => 'settings.partners.*'],
+        ['can' => 'roles.manage', 'route' => 'settings.roles.index', 'label' => __('settings.roles'), 'match' => 'settings.roles.*'],
+        ['can' => 'languages.manage', 'route' => 'settings.languages.index', 'label' => __('settings.languages'), 'match' => 'settings.languages.*'],
+        ['can' => 'settings.manage', 'route' => 'settings.consent.index', 'label' => __('settings.consent'), 'match' => 'settings.consent.*'],
+        ['can' => 'settings.manage', 'route' => 'settings.system.index', 'label' => __('settings.system'), 'match' => 'settings.system.*'],
+        ['can' => 'lookups.manage', 'route' => 'settings.lookups.index', 'label' => __('settings.lookups'), 'match' => 'settings.lookups.*'],
+        ['can' => 'schedule_templates.manage', 'route' => 'settings.schedules.index', 'label' => __('settings.schedules'), 'match' => 'settings.schedules.*'],
+        ['can' => 'message_templates.manage', 'route' => 'settings.messages.index', 'label' => __('settings.messages'), 'match' => 'settings.messages.*'],
+        ['can' => 'message_templates.manage', 'route' => 'settings.tips.index', 'label' => __('settings.tips'), 'match' => 'settings.tips.*'],
+    ];
+    $showSettings = collect($settingsLinks)->contains(fn ($link) => auth()->user()?->can($link['can']) || auth()->user()?->can('lookups.approve_clinical') && str_contains($link['route'], 'lookups') || auth()->user()?->can('schedule_templates.approve') && str_contains($link['route'], 'schedules') || auth()->user()?->can('message_templates.approve') && (str_contains($link['route'], 'messages') || str_contains($link['route'], 'tips')) || auth()->user()?->can('lookups.approve_clinical') && str_contains($link['route'], 'consent'));
+@endphp
 <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
     <div class="sidebar-brand">
         <a href="{{ route('dashboard') }}" class="brand-link">
-            <span class="brand-text fw-light">{{ config('app.name') }}</span>
+            @if (! empty($branding['logo_path']))
+                <img src="{{ asset('storage/'.$branding['logo_path']) }}" alt="{{ $branding['app_name'] ?? config('app.name') }}" class="brand-image opacity-75 shadow" style="max-height: 33px;">
+            @endif
+            <span class="brand-text fw-light">{{ $branding['app_name'] ?? config('app.name') }}</span>
         </a>
     </div>
     <div class="sidebar-wrapper">
@@ -13,9 +32,9 @@
                         <p>{{ __('layout.dashboard') }}</p>
                     </a>
                 </li>
-                @can('settings.manage')
-                    <li class="nav-item" data-sidebar-link="settings">
-                        <a href="#" class="nav-link">
+                @if ($showSettings)
+                    <li class="nav-item {{ request()->routeIs('settings.*') ? 'menu-open' : '' }}" data-sidebar-link="settings">
+                        <a href="#" class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-gear"></i>
                             <p>
                                 {{ __('layout.settings') }}
@@ -23,9 +42,26 @@
                             </p>
                         </a>
                         <ul class="nav nav-treeview">
+                            @foreach ($settingsLinks as $link)
+                                @php
+                                    $allowed = auth()->user()?->can($link['can'])
+                                        || ($link['route'] === 'settings.lookups.index' && auth()->user()?->can('lookups.approve_clinical'))
+                                        || ($link['route'] === 'settings.schedules.index' && auth()->user()?->can('schedule_templates.approve'))
+                                        || (in_array($link['route'], ['settings.messages.index', 'settings.tips.index'], true) && auth()->user()?->can('message_templates.approve'))
+                                        || ($link['route'] === 'settings.consent.index' && auth()->user()?->can('lookups.approve_clinical'));
+                                @endphp
+                                @if ($allowed)
+                                    <li class="nav-item">
+                                        <a href="{{ route($link['route']) }}" class="nav-link {{ request()->routeIs($link['match']) ? 'active' : '' }}">
+                                            <i class="nav-icon bi bi-circle"></i>
+                                            <p>{{ $link['label'] }}</p>
+                                        </a>
+                                    </li>
+                                @endif
+                            @endforeach
                         </ul>
                     </li>
-                @endcan
+                @endif
             </ul>
         </nav>
     </div>

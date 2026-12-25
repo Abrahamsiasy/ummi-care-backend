@@ -9,7 +9,15 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            RolePermissionSeeder::class,
+            PermissionSeeder::class,
+            LanguageSeeder::class,
+            SystemSettingSeeder::class,
+            LookupSeeder::class,
+            ScheduleTemplateSeeder::class,
+            ConsentTextSeeder::class,
+            MessageTemplateSeeder::class,
+            WeeklyTipSeeder::class,
+            SuperAdminSeeder::class,
         ]);
     }
 }

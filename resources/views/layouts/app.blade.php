@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', __('layout.dashboard')) · {{ config('app.name') }}</title>
+    <title>@yield('title', __('layout.dashboard')) · {{ $branding['app_name'] ?? config('app.name') }}</title>
     <script>
         (() => {
             const root = document.documentElement;
@@ -29,6 +29,7 @@
         })();
     </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @include('layouts.partials.branding-head')
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
     <div class="app-wrapper">
@@ -51,6 +52,20 @@
             <div class="app-content">
                 <div class="container-fluid">
                     @include('layouts.partials.flash')
+                    @if (! empty($clinicalDraftBanner))
+                        <div class="alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <strong>{{ __('settings.clinical_banner') }}</strong>
+                                <div>{{ __('settings.clinical_banner_help') }}</div>
+                            </div>
+                            @can('viewAny', \App\Models\Lookup::class)
+                                <a class="btn btn-sm btn-warning" href="{{ route('settings.lookups.index') }}">{{ __('settings.review_clinical_lists') }}</a>
+                            @endcan
+                        </div>
+                    @endif
+                    @if (session('warning'))
+                        <div class="alert alert-warning">{{ session('warning') }}</div>
+                    @endif
                     @yield('content')
                 </div>
             </div>

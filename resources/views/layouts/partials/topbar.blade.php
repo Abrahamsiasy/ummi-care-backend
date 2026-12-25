@@ -7,7 +7,7 @@
                 </a>
             </li>
             <li class="nav-item d-none d-md-flex align-items-center">
-                <span class="nav-link fw-semibold">{{ config('app.name') }}</span>
+                <span class="nav-link fw-semibold">{{ $branding['app_name'] ?? config('app.name') }}</span>
             </li>
         </ul>
         <ul class="navbar-nav ms-auto align-items-center">

@@ -3,7 +3,7 @@
 namespace Tests\Feature\ProjectSetup;
 
 use App\Models\User;
-use Database\Seeders\RolePermissionSeeder;
+use Database\Seeders\PermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Process;
 use Tests\TestCase;
@@ -16,7 +16,7 @@ class AdminLayoutTest extends TestCase
     {
         parent::setUp();
 
-        $this->seed(RolePermissionSeeder::class);
+        $this->seed(PermissionSeeder::class);
     }
 
     public function test_login_page_uses_the_guest_layout(): void

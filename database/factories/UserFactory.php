@@ -38,8 +38,13 @@ class UserFactory extends Factory
 
     public function superAdmin(): static
     {
-        return $this->afterCreating(function (User $user): void {
-            $user->assignRole(RoleName::SuperAdmin->value);
+        return $this->role(RoleName::SuperAdmin);
+    }
+
+    public function role(RoleName $role): static
+    {
+        return $this->afterCreating(function (User $user) use ($role): void {
+            $user->assignRole($role->value);
         });
     }
 }
