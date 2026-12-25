@@ -6,6 +6,7 @@ use App\Enums\AreaLevel;
 use App\Exceptions\DomainException;
 use App\Models\Area;
 use App\Models\Facility;
+use App\Services\Access\ScopeResolver;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\ValidationException;
 
@@ -50,8 +51,10 @@ class AreaService
     public function create(array $data): Area
     {
         $this->assertHierarchy($data);
+        $area = Area::query()->create($data);
+        app(ScopeResolver::class)->forget();
 
-        return Area::query()->create($data);
+        return $area;
     }
 
     /**
@@ -61,6 +64,7 @@ class AreaService
     {
         $this->assertHierarchy($data, $area);
         $area->update($data);
+        app(ScopeResolver::class)->forget();
 
         return $area->refresh();
     }
@@ -68,6 +72,7 @@ class AreaService
     public function deactivate(Area $area): Area
     {
         $area->update(['is_active' => false]);
+        app(ScopeResolver::class)->forget();
 
         return $area;
     }
@@ -91,6 +96,7 @@ class AreaService
         }
 
         $area->delete();
+        app(ScopeResolver::class)->forget();
     }
 
     /**

@@ -3,6 +3,9 @@
 return [
     'dashboard' => 'Dashboard',
     'settings' => 'Settings',
+    'staff' => 'Staff',
+    'my_profile' => 'My profile',
+    'expiring_documents' => 'Expiring documents',
     'language' => 'Language',
     'language_placeholder' => 'English',
     'toggle_sidebar' => 'Toggle sidebar',

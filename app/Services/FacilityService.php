@@ -6,6 +6,7 @@ use App\Enums\FacilityStatus;
 use App\Exceptions\DomainException;
 use App\Models\Area;
 use App\Models\Facility;
+use App\Services\Access\ScopeResolver;
 use Illuminate\Support\Facades\Schema;
 
 class FacilityService
@@ -20,6 +21,7 @@ class FacilityService
     {
         $facility = Facility::query()->create($data);
         $facility->services()->sync($serviceIds);
+        app(ScopeResolver::class)->forget();
 
         return $facility->refresh();
     }
@@ -35,6 +37,7 @@ class FacilityService
         }
 
         $facility->update($data);
+        app(ScopeResolver::class)->forget();
 
         if ($serviceIds !== null) {
             $facility->services()->sync($serviceIds);
@@ -46,6 +49,7 @@ class FacilityService
     public function setStatus(Facility $facility, FacilityStatus $status): Facility
     {
         $facility->update(['status' => $status]);
+        app(ScopeResolver::class)->forget();
 
         return $facility;
     }
@@ -59,6 +63,7 @@ class FacilityService
         }
 
         $facility->delete();
+        app(ScopeResolver::class)->forget();
     }
 
     public function areaWarning(?int $areaId): ?string

@@ -24,8 +24,11 @@ use App\Models\RiskFactor;
 use App\Models\ScheduleTemplate;
 use App\Models\ScheduleTemplateItem;
 use App\Models\ServiceType;
+use App\Models\StaffAssignment;
 use App\Models\StaffCadre;
+use App\Models\StaffDocument;
 use App\Models\StaffDocumentType;
+use App\Models\StaffProfile;
 use App\Models\SystemSetting;
 use App\Models\User;
 use App\Models\Vaccine;
@@ -91,6 +94,9 @@ class AppServiceProvider extends ServiceProvider
             'missed_visit_reason' => MissedVisitReason::class,
             'staff_cadre' => StaffCadre::class,
             'staff_document_type' => StaffDocumentType::class,
+            'staff_profile' => StaffProfile::class,
+            'staff_document' => StaffDocument::class,
+            'staff_assignment' => StaffAssignment::class,
             'role' => Role::class,
         ]);
 

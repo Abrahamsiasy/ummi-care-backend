@@ -32,6 +32,28 @@
                         <p>{{ __('layout.dashboard') }}</p>
                     </a>
                 </li>
+                @can('users.view')
+                    <li class="nav-item">
+                        <a href="{{ route('staff.index') }}" class="nav-link {{ request()->routeIs('staff.index') || request()->routeIs('staff.show') || request()->routeIs('staff.create') || request()->routeIs('staff.edit') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-people"></i>
+                            <p>{{ __('layout.staff') }}</p>
+                        </a>
+                    </li>
+                @endcan
+                @can('staff_documents.verify')
+                    <li class="nav-item">
+                        <a href="{{ route('staff.expiring') }}" class="nav-link {{ request()->routeIs('staff.expiring') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-file-earmark-text"></i>
+                            <p>{{ __('layout.expiring_documents') }}</p>
+                        </a>
+                    </li>
+                @endcan
+                <li class="nav-item">
+                    <a href="{{ route('profile.show') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                        <i class="nav-icon bi bi-person"></i>
+                        <p>{{ __('layout.my_profile') }}</p>
+                    </a>
+                </li>
                 @if ($showSettings)
                     <li class="nav-item {{ request()->routeIs('settings.*') ? 'menu-open' : '' }}" data-sidebar-link="settings">
                         <a href="#" class="nav-link {{ request()->routeIs('settings.*') ? 'active' : '' }}">

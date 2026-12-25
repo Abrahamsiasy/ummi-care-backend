@@ -7,7 +7,8 @@
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
-        <x-form.input name="email" type="email" :label="__('auth.email')" :value="old('email')" required autofocus autocomplete="username" />
+        <x-form.input name="email" type="text" :label="__('auth.email_or_phone')" :value="old('email')" required autofocus autocomplete="username" />
+        <p class="mb-3"><a href="{{ route('password.request') }}">{{ __('auth.forgot_password') }}</a></p>
         <x-form.input name="password" type="password" :label="__('auth.password_label')" required autocomplete="current-password" />
 
         <div class="row align-items-center">

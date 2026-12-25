@@ -2,15 +2,21 @@
 
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\ConsentTextController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExpiringDocumentController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\MessageTemplateController;
 use App\Http\Controllers\PartnerOrganizationController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ScheduleTemplateController;
+use App\Http\Controllers\StaffAssignmentController;
+use App\Http\Controllers\StaffController;
+use App\Http\Controllers\StaffDocumentController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\WeeklyTipController;
 use Illuminate\Support\Facades\Route;
@@ -24,11 +30,40 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store']);
+    Route::get('/forgot-password', [PasswordController::class, 'requestForm'])->name('password.request');
+    Route::post('/forgot-password', [PasswordController::class, 'email'])->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordController::class, 'resetForm'])->name('password.reset');
+    Route::post('/reset-password', [PasswordController::class, 'reset'])->name('password.update');
 });
 
 Route::middleware('auth')->group(function (): void {
+    Route::get('/password/change', [PasswordController::class, 'change'])->name('password.change');
+    Route::post('/password/change', [PasswordController::class, 'update'])->name('password.change.update');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
+    Route::get('/staff/create', [StaffController::class, 'create'])->name('staff.create');
+    Route::post('/staff', [StaffController::class, 'store'])->name('staff.store');
+    Route::get('/staff/expiring', [ExpiringDocumentController::class, 'index'])->name('staff.expiring');
+    Route::get('/staff/{staff}', [StaffController::class, 'show'])->name('staff.show');
+    Route::get('/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
+    Route::put('/staff/{staff}', [StaffController::class, 'update'])->name('staff.update');
+    Route::get('/staff/{staff}/photo', [StaffController::class, 'photo'])->name('staff.photo');
+    Route::post('/staff/{staff}/deactivate', [StaffController::class, 'deactivate'])->name('staff.deactivate');
+    Route::post('/staff/{staff}/reactivate', [StaffController::class, 'reactivate'])->name('staff.reactivate');
+    Route::post('/staff/{staff}/unlock', [StaffController::class, 'unlock'])->name('staff.unlock');
+    Route::post('/staff/{staff}/reset-password', [StaffController::class, 'resetPassword'])->name('staff.reset-password');
+    Route::post('/staff/{staff}/documents', [StaffDocumentController::class, 'store'])->name('staff.documents.store');
+    Route::post('/staff/{staff}/assignments', [StaffAssignmentController::class, 'store'])->name('staff.assignments.store');
+    Route::get('/documents/{document}/download', [StaffDocumentController::class, 'download'])->name('staff.documents.download');
+    Route::post('/documents/{document}/verify', [StaffDocumentController::class, 'verify'])->name('staff.documents.verify');
+    Route::post('/documents/{document}/reject', [StaffDocumentController::class, 'reject'])->name('staff.documents.reject');
+    Route::post('/assignments/{assignment}/end', [StaffAssignmentController::class, 'end'])->name('staff.assignments.end');
+
+    Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
+    Route::post('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+    Route::post('/profile/documents', [ProfileController::class, 'uploadDocument'])->name('profile.documents.store');
 
     Route::prefix('settings')->name('settings.')->group(function (): void {
         Route::get('areas', [AreaController::class, 'index'])->name('areas.index');

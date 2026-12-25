@@ -29,6 +29,10 @@ class LoginController extends Controller
                 ->withErrors(['email' => __('auth.failed')]);
         }
 
+        if ($request->user()?->must_change_password) {
+            return redirect()->route('password.change');
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 
