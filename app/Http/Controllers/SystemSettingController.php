@@ -15,10 +15,15 @@ class SystemSettingController extends Controller
     {
         $this->authorize('viewAny', SystemSetting::class);
 
+        $branding = Settings::branding();
+        $brandingService = app(BrandingService::class);
+
         return view('settings.system.index', [
             'groups' => SystemSetting::query()->orderBy('group')->orderBy('key')->get()->groupBy('group'),
-            'branding' => Settings::branding(),
-            'contrastWarning' => app(BrandingService::class)->contrastWarning(Settings::get('branding.primary_color')),
+            'branding' => $branding,
+            'themes' => $brandingService->themes(),
+            'activeTheme' => $brandingService->matchingThemeKey($branding['primary_color'] ?? null, $branding['sidebar_color'] ?? null),
+            'contrastWarning' => $brandingService->contrastWarning(Settings::get('branding.primary_color')),
         ]);
     }
 

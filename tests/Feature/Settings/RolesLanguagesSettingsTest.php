@@ -9,6 +9,7 @@ use App\Enums\RoleName;
 use App\Models\AuditLog;
 use App\Models\ConsentText;
 use App\Models\Language;
+use App\Services\BrandingService;
 use App\Services\RolePermissionService;
 use App\Services\Settings;
 use Illuminate\Http\UploadedFile;
@@ -183,7 +184,20 @@ class RolesLanguagesSettingsTest extends SettingsTestCase
             'sidebar_color' => '#343a40',
         ])->assertRedirect();
 
-        $this->actingAs($admin)->get(route('dashboard'))->assertSee('--uc-primary: #112233', false);
+        $this->actingAs($admin)->get(route('dashboard'))
+            ->assertSee('--uc-primary: #112233', false)
+            ->assertSee('--uc-sidebar: #343a40', false)
+            ->assertDontSee('bg-body-secondary', false);
+
+        $this->actingAs($admin)->put(route('settings.system.branding'), [
+            'app_name' => 'Ummi Care',
+            'primary_color' => '#112233',
+            'sidebar_color' => '#3385d7',
+        ])->assertRedirect();
+
+        $this->actingAs($admin)->get(route('dashboard'))
+            ->assertSee('--uc-sidebar: #3385d7', false)
+            ->assertSee('--uc-sidebar-text:', false);
 
         $this->actingAs($admin)->put(route('settings.system.branding'), [
             'app_name' => 'Ummi Care',
@@ -206,5 +220,44 @@ class RolesLanguagesSettingsTest extends SettingsTestCase
         $this->assertNull(Settings::get('branding.logo_path'));
 
         $this->actingAs($admin)->get(route('dashboard'))->assertSee('Ummi Care');
+    }
+
+    public function test_branding_page_shows_recommended_themes_and_a_theme_can_be_saved(): void
+    {
+        $admin = $this->admin();
+        $themes = app(BrandingService::class)->themes();
+
+        $this->actingAs($admin)->get(route('settings.system.index'))
+            ->assertOk()
+            ->assertSee(__('settings.recommended_themes'))
+            ->assertSee(__('settings.theme_care_teal'))
+            ->assertSee('data-brand-theme="care_teal"', false);
+
+        foreach ($themes as $theme) {
+            $this->assertMatchesRegularExpression('/^#[0-9A-Fa-f]{6}$/', $theme['primary']);
+            $this->assertMatchesRegularExpression('/^#[0-9A-Fa-f]{6}$/', $theme['sidebar']);
+            $this->assertNull(app(BrandingService::class)->contrastWarning($theme['primary']), $theme['key']);
+        }
+
+        $teal = collect($themes)->firstWhere('key', 'care_teal');
+
+        $this->actingAs($admin)->put(route('settings.system.branding'), [
+            'app_name' => 'Ummi Care',
+            'primary_color' => $teal['primary'],
+            'sidebar_color' => $teal['sidebar'],
+        ])->assertRedirect();
+
+        $this->assertSame($teal['primary'], Settings::get('branding.primary_color'));
+        $this->assertSame($teal['sidebar'], Settings::get('branding.sidebar_color'));
+        $this->assertSame('care_teal', app(BrandingService::class)->matchingThemeKey($teal['primary'], $teal['sidebar']));
+
+        $this->actingAs($admin)->get(route('settings.system.index'))
+            ->assertSee('data-brand-theme="care_teal"', false)
+            ->assertSee('is-selected', false);
+
+        $this->actingAs($admin)->get(route('dashboard'))
+            ->assertSee('--uc-primary: '.$teal['primary'], false)
+            ->assertSee('--uc-sidebar: '.$teal['sidebar'], false)
+            ->assertSee('--bs-link-color-rgb:', false);
     }
 }

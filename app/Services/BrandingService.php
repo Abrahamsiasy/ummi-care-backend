@@ -12,6 +12,43 @@ class BrandingService
 
     public const DEFAULT_SIDEBAR = '#343a40';
 
+    /**
+     * @return list<array{key: string, name: string, primary: string, sidebar: string, palette: array{text: string, muted: string, hover: string, active: string, border: string}}>
+     */
+    public function themes(): array
+    {
+        $themes = [
+            ['key' => 'classic', 'name' => __('settings.theme_classic'), 'primary' => '#0d6efd', 'sidebar' => '#343a40'],
+            ['key' => 'clinic_blue', 'name' => __('settings.theme_clinic_blue'), 'primary' => '#1d4ed8', 'sidebar' => '#0f2744'],
+            ['key' => 'care_teal', 'name' => __('settings.theme_care_teal'), 'primary' => '#0f6b5c', 'sidebar' => '#12352f'],
+            ['key' => 'ocean', 'name' => __('settings.theme_ocean'), 'primary' => '#0e7490', 'sidebar' => '#12343c'],
+            ['key' => 'forest', 'name' => __('settings.theme_forest'), 'primary' => '#1f6b45', 'sidebar' => '#163526'],
+            ['key' => 'warm_earth', 'name' => __('settings.theme_warm_earth'), 'primary' => '#9a3412', 'sidebar' => '#3f2a22'],
+            ['key' => 'rose', 'name' => __('settings.theme_rose'), 'primary' => '#9f1239', 'sidebar' => '#3b1d2a'],
+            ['key' => 'slate', 'name' => __('settings.theme_slate'), 'primary' => '#334155', 'sidebar' => '#1e293b'],
+        ];
+
+        return array_map(function (array $theme): array {
+            $theme['palette'] = $this->sidebarPalette($theme['sidebar']);
+
+            return $theme;
+        }, $themes);
+    }
+
+    public function matchingThemeKey(?string $primary, ?string $sidebar): ?string
+    {
+        $primary = strtolower((string) $primary);
+        $sidebar = strtolower((string) $sidebar);
+
+        foreach ($this->themes() as $theme) {
+            if (strtolower($theme['primary']) === $primary && strtolower($theme['sidebar']) === $sidebar) {
+                return $theme['key'];
+            }
+        }
+
+        return null;
+    }
+
     public function storeUpload(UploadedFile $file, string $kind): string
     {
         $extension = strtolower($file->getClientOriginalExtension());
@@ -49,6 +86,23 @@ class BrandingService
         Settings::set('branding.favicon_path', null);
         Settings::set('branding.primary_color', self::DEFAULT_PRIMARY);
         Settings::set('branding.sidebar_color', self::DEFAULT_SIDEBAR);
+    }
+
+    /**
+     * @return array{text: string, muted: string, hover: string, active: string, border: string}
+     */
+    public function sidebarPalette(?string $hex): array
+    {
+        $hex = ($hex && preg_match('/^#[0-9A-Fa-f]{6}$/', $hex)) ? $hex : self::DEFAULT_SIDEBAR;
+        $lightText = $this->contrastRatio($hex, '#ffffff') >= $this->contrastRatio($hex, '#1b1f24');
+
+        return [
+            'text' => $lightText ? '#ffffff' : '#1b1f24',
+            'muted' => $lightText ? 'rgba(255, 255, 255, 0.88)' : 'rgba(27, 31, 36, 0.82)',
+            'hover' => $lightText ? 'rgba(255, 255, 255, 0.14)' : 'rgba(27, 31, 36, 0.08)',
+            'active' => $lightText ? 'rgba(255, 255, 255, 0.22)' : 'rgba(27, 31, 36, 0.12)',
+            'border' => $lightText ? 'rgba(255, 255, 255, 0.16)' : 'rgba(27, 31, 36, 0.12)',
+        ];
     }
 
     public function contrastWarning(?string $hex): ?string
