@@ -9,13 +9,60 @@
             @csrf
             @method('PUT')
             <x-form.input name="app_name" label="App name" :value="$branding['app_name']" required />
-            <div class="mb-3">
-                <label class="form-label">Primary colour</label>
-                <input class="form-control form-control-color" type="color" name="primary_color" value="{{ $branding['primary_color'] }}">
+            <div class="mb-3" data-branding-themes>
+                <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-1">
+                    <label class="form-label mb-0">{{ __('settings.recommended_themes') }}</label>
+                    <span class="small text-secondary" data-branding-theme-status data-custom-label="{{ __('settings.theme_custom') }}">
+                        {{ $activeTheme ? collect($themes)->firstWhere('key', $activeTheme)['name'] : __('settings.theme_custom') }}
+                    </span>
+                </div>
+                <p class="form-text mt-0">{{ __('settings.recommended_themes_help') }}</p>
+                <div class="uc-theme-grid">
+                    @foreach ($themes as $theme)
+                        <button
+                            type="button"
+                            class="uc-theme-card {{ $activeTheme === $theme['key'] ? 'is-selected' : '' }}"
+                            data-brand-theme="{{ $theme['key'] }}"
+                            data-theme-name="{{ $theme['name'] }}"
+                            data-primary="{{ $theme['primary'] }}"
+                            data-sidebar="{{ $theme['sidebar'] }}"
+                            data-sidebar-text="{{ $theme['palette']['text'] }}"
+                            data-sidebar-muted="{{ $theme['palette']['muted'] }}"
+                            data-sidebar-hover="{{ $theme['palette']['hover'] }}"
+                            data-sidebar-active="{{ $theme['palette']['active'] }}"
+                            data-sidebar-border="{{ $theme['palette']['border'] }}"
+                            aria-pressed="{{ $activeTheme === $theme['key'] ? 'true' : 'false' }}"
+                        >
+                            <span class="uc-theme-preview" aria-hidden="true">
+                                <span class="uc-theme-preview-sidebar" style="background: {{ $theme['sidebar'] }}; color: {{ $theme['palette']['text'] }};">
+                                    <span class="uc-theme-preview-brand"></span>
+                                    <span class="uc-theme-preview-item"></span>
+                                    <span class="uc-theme-preview-item is-active"></span>
+                                </span>
+                                <span class="uc-theme-preview-main">
+                                    <span class="uc-theme-preview-button" style="background: {{ $theme['primary'] }};"></span>
+                                    <span class="uc-theme-preview-line"></span>
+                                    <span class="uc-theme-preview-line is-short"></span>
+                                </span>
+                            </span>
+                            <span class="uc-theme-name">{{ $theme['name'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
             </div>
             <div class="mb-3">
-                <label class="form-label">Sidebar colour</label>
-                <input class="form-control form-control-color" type="color" name="sidebar_color" value="{{ $branding['sidebar_color'] }}">
+                <label class="form-label">{{ __('settings.custom_colours') }}</label>
+                <p class="form-text mt-0">{{ __('settings.custom_colours_help') }}</p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label class="form-label" for="primary_color">{{ __('settings.primary_colour') }}</label>
+                        <input id="primary_color" class="form-control form-control-color" type="color" name="primary_color" value="{{ $branding['primary_color'] }}" data-branding-primary>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="form-label" for="sidebar_color">{{ __('settings.sidebar_colour') }}</label>
+                        <input id="sidebar_color" class="form-control form-control-color" type="color" name="sidebar_color" value="{{ $branding['sidebar_color'] }}" data-branding-sidebar>
+                    </div>
+                </div>
             </div>
             <x-form.input name="logo" type="file" label="Logo" />
             <x-form.input name="favicon" type="file" label="Favicon" />

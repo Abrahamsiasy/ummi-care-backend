@@ -1,3 +1,4 @@
+@import '@fontsource-variable/source-sans-3';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 @import 'overlayscrollbars/styles/overlayscrollbars.css';
 @import 'admin-lte/dist/css/adminlte.min.css';
@@ -6,10 +7,309 @@
     --uc-primary: #0d6efd;
     --uc-primary-rgb: 13, 110, 253;
     --uc-sidebar: #343a40;
+    --uc-sidebar-text: #ffffff;
+    --uc-sidebar-muted: rgba(255, 255, 255, 0.88);
+    --uc-sidebar-hover: rgba(255, 255, 255, 0.14);
+    --uc-sidebar-active: rgba(255, 255, 255, 0.22);
+    --uc-sidebar-border: rgba(255, 255, 255, 0.16);
     --bs-primary: var(--uc-primary);
     --bs-primary-rgb: var(--uc-primary-rgb);
+    --bs-body-font-family: "Source Sans 3 Variable", "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+body {
+    font-family: var(--bs-body-font-family);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--uc-primary);
+    --bs-btn-border-color: var(--uc-primary);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--uc-primary) 86%, #000);
+    --bs-btn-hover-border-color: color-mix(in srgb, var(--uc-primary) 80%, #000);
+    --bs-btn-active-bg: color-mix(in srgb, var(--uc-primary) 80%, #000);
+    --bs-btn-active-border-color: color-mix(in srgb, var(--uc-primary) 75%, #000);
+    --bs-btn-disabled-bg: var(--uc-primary);
+    --bs-btn-disabled-border-color: var(--uc-primary);
+    --bs-btn-focus-shadow-rgb: var(--uc-primary-rgb);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--uc-primary);
+    --bs-btn-border-color: var(--uc-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--uc-primary);
+    --bs-btn-hover-border-color: var(--uc-primary);
+    --bs-btn-active-bg: var(--uc-primary);
+    --bs-btn-active-border-color: var(--uc-primary);
+    --bs-btn-disabled-color: var(--uc-primary);
+    --bs-btn-disabled-border-color: var(--uc-primary);
+    --bs-btn-focus-shadow-rgb: var(--uc-primary-rgb);
+}
+
+.bg-primary,
+.text-bg-primary {
+    background-color: var(--uc-primary) !important;
+}
+
+.text-primary {
+    color: var(--uc-primary) !important;
+}
+
+.border-primary {
+    border-color: var(--uc-primary) !important;
+}
+
+.page-item.active .page-link {
+    background-color: var(--uc-primary);
+    border-color: var(--uc-primary);
+}
+
+.form-check-input:checked {
+    background-color: var(--uc-primary);
+    border-color: var(--uc-primary);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: color-mix(in srgb, var(--uc-primary) 55%, #fff);
+    box-shadow: 0 0 0 0.25rem rgba(var(--uc-primary-rgb), 0.25);
+}
+
+.app-sidebar,
 .app-sidebar[data-bs-theme='dark'] {
     background-color: var(--uc-sidebar);
+    color: var(--uc-sidebar-text);
+    --lte-sidebar-color: var(--uc-sidebar-muted);
+    --lte-sidebar-hover-color: var(--uc-sidebar-text);
+    --lte-sidebar-active-color: var(--uc-sidebar-text);
+    --lte-sidebar-hover-bg: var(--uc-sidebar-hover);
+    --lte-sidebar-menu-active-bg: var(--uc-sidebar-active);
+    --lte-sidebar-menu-active-color: var(--uc-sidebar-text);
+    --lte-sidebar-submenu-bg: transparent;
+    --lte-sidebar-submenu-color: var(--uc-sidebar-muted);
+    --lte-sidebar-submenu-hover-color: var(--uc-sidebar-text);
+    --lte-sidebar-submenu-hover-bg: var(--uc-sidebar-hover);
+    --lte-sidebar-submenu-active-color: var(--uc-sidebar-text);
+    --lte-sidebar-submenu-active-bg: var(--uc-sidebar-active);
+}
+
+.app-sidebar {
+    box-shadow: 10px 0 28px rgba(15, 23, 42, 0.12);
+}
+
+.app-sidebar .sidebar-brand {
+    border-bottom: 1px solid var(--uc-sidebar-border);
+    height: 4rem;
+    justify-content: flex-start;
+    padding: 0 1.05rem;
+}
+
+.app-sidebar .brand-link {
+    color: var(--uc-sidebar-text);
+    gap: 0.65rem;
+    justify-content: flex-start;
+    padding: 0;
+    width: 100%;
+}
+
+.app-sidebar .brand-text {
+    color: var(--uc-sidebar-text);
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-left: 0;
+}
+
+.app-sidebar .sidebar-wrapper {
+    padding: 0.55rem 0 1.1rem;
+}
+
+.app-sidebar .sidebar-menu .nav-link,
+.app-sidebar .sidebar-menu .nav-link p,
+.app-sidebar .sidebar-menu .nav-icon,
+.app-sidebar .nav-treeview .nav-link,
+.app-sidebar .nav-treeview .nav-link p {
+    color: var(--uc-sidebar-muted);
+}
+
+.app-sidebar .sidebar-menu .nav-link {
+    border-radius: 0.6rem;
+    font-size: 0.96rem;
+    font-weight: 600;
+    margin: 0.14rem 0.75rem;
+    padding: 0.62rem 0.85rem;
+}
+
+.app-sidebar .sidebar-menu .nav-link p {
+    font-weight: inherit;
+    letter-spacing: 0.005em;
+}
+
+.app-sidebar .sidebar-menu .nav-icon {
+    font-size: 1.08rem;
+    margin-right: 0.5rem;
+    opacity: 0.9;
+}
+
+.app-sidebar .sidebar-menu .nav-arrow {
+    color: inherit;
+    opacity: 0.7;
+}
+
+.app-sidebar .sidebar-menu .nav-link:hover,
+.app-sidebar .sidebar-menu .nav-link:focus,
+.app-sidebar .sidebar-menu .nav-link.active,
+.app-sidebar .sidebar-menu .nav-item.menu-open > .nav-link {
+    background-color: var(--uc-sidebar-hover);
+    color: var(--uc-sidebar-text);
+}
+
+.app-sidebar .sidebar-menu .nav-link:hover p,
+.app-sidebar .sidebar-menu .nav-link:focus p,
+.app-sidebar .sidebar-menu .nav-link.active p,
+.app-sidebar .sidebar-menu .nav-item.menu-open > .nav-link p,
+.app-sidebar .sidebar-menu .nav-link:hover .nav-icon,
+.app-sidebar .sidebar-menu .nav-link.active .nav-icon,
+.app-sidebar .sidebar-menu .nav-item.menu-open > .nav-link .nav-icon {
+    color: var(--uc-sidebar-text);
+}
+
+.app-sidebar .sidebar-menu .nav-link.active {
+    background-color: var(--uc-sidebar-active);
+    box-shadow: inset 3px 0 0 var(--uc-sidebar-text);
+    font-weight: 700;
+}
+
+.app-sidebar .nav-treeview {
+    padding: 0.2rem 0 0.4rem;
+}
+
+.app-sidebar .nav-treeview .nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-left: 1.05rem;
+    padding: 0.44rem 0.75rem;
+}
+
+.app-sidebar .nav-treeview .nav-link:hover,
+.app-sidebar .nav-treeview .nav-link.active {
+    background-color: var(--uc-sidebar-active);
+    color: var(--uc-sidebar-text);
+}
+
+.app-sidebar .nav-treeview .nav-link:hover .nav-icon,
+.app-sidebar .nav-treeview .nav-link.active .nav-icon,
+.app-sidebar .nav-treeview .nav-link:hover p,
+.app-sidebar .nav-treeview .nav-link.active p {
+    color: var(--uc-sidebar-text);
+}
+
+.app-sidebar .nav-treeview .nav-icon {
+    font-size: 0.98rem;
+    margin-right: 0.45rem;
+    opacity: 0.9;
+}
+
+.app-sidebar .bi::before,
+.app-sidebar .nav-icon::before,
+.app-header .bi::before {
+    font-family: bootstrap-icons !important;
+    font-style: normal;
+    font-weight: 400 !important;
+}
+
+.uc-theme-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+}
+
+.uc-theme-card {
+    background: #fff;
+    border: 1px solid #d7dde5;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.55rem;
+    text-align: left;
+}
+
+.uc-theme-card:hover,
+.uc-theme-card:focus-visible {
+    border-color: var(--uc-primary);
+    outline: none;
+}
+
+.uc-theme-card.is-selected {
+    border-color: var(--uc-primary);
+    box-shadow: 0 0 0 2px rgba(var(--uc-primary-rgb), 0.18);
+}
+
+.uc-theme-preview {
+    border-radius: 0.5rem;
+    display: grid;
+    grid-template-columns: 2.4rem 1fr;
+    height: 4.4rem;
+    overflow: hidden;
+}
+
+.uc-theme-preview-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    padding: 0.4rem 0.32rem;
+}
+
+.uc-theme-preview-brand {
+    background: currentColor;
+    border-radius: 999px;
+    display: block;
+    height: 0.28rem;
+    opacity: 0.9;
+    width: 70%;
+}
+
+.uc-theme-preview-item {
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    display: block;
+    height: 0.28rem;
+}
+
+.uc-theme-preview-item.is-active {
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.uc-theme-preview-main {
+    background: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.55rem 0.5rem;
+}
+
+.uc-theme-preview-button {
+    border-radius: 0.3rem;
+    display: block;
+    height: 0.7rem;
+    width: 2.1rem;
+}
+
+.uc-theme-preview-line {
+    background: #d5dbe3;
+    border-radius: 999px;
+    display: block;
+    height: 0.28rem;
+}
+
+.uc-theme-preview-line.is-short {
+    width: 62%;
+}
+
+.uc-theme-name {
+    color: #1f2937;
+    font-size: 0.9rem;
+    font-weight: 650;
 }

@@ -1,26 +1,26 @@
 @php
     $settingsLinks = [
-        ['can' => 'areas.manage', 'route' => 'settings.areas.index', 'label' => __('settings.areas'), 'match' => 'settings.areas.*'],
-        ['can' => 'facilities.manage', 'route' => 'settings.facilities.index', 'label' => __('settings.clinics'), 'match' => 'settings.facilities.*'],
-        ['can' => 'partners.manage', 'route' => 'settings.partners.index', 'label' => __('settings.partners'), 'match' => 'settings.partners.*'],
-        ['can' => 'roles.manage', 'route' => 'settings.roles.index', 'label' => __('settings.roles'), 'match' => 'settings.roles.*'],
-        ['can' => 'languages.manage', 'route' => 'settings.languages.index', 'label' => __('settings.languages'), 'match' => 'settings.languages.*'],
-        ['can' => 'settings.manage', 'route' => 'settings.consent.index', 'label' => __('settings.consent'), 'match' => 'settings.consent.*'],
-        ['can' => 'settings.manage', 'route' => 'settings.system.index', 'label' => __('settings.system'), 'match' => 'settings.system.*'],
-        ['can' => 'lookups.manage', 'route' => 'settings.lookups.index', 'label' => __('settings.lookups'), 'match' => 'settings.lookups.*'],
-        ['can' => 'schedule_templates.manage', 'route' => 'settings.schedules.index', 'label' => __('settings.schedules'), 'match' => 'settings.schedules.*'],
-        ['can' => 'message_templates.manage', 'route' => 'settings.messages.index', 'label' => __('settings.messages'), 'match' => 'settings.messages.*'],
-        ['can' => 'message_templates.manage', 'route' => 'settings.tips.index', 'label' => __('settings.tips'), 'match' => 'settings.tips.*'],
+        ['can' => 'areas.manage', 'route' => 'settings.areas.index', 'label' => __('settings.areas'), 'match' => 'settings.areas.*', 'icon' => 'bi-geo-alt'],
+        ['can' => 'facilities.manage', 'route' => 'settings.facilities.index', 'label' => __('settings.clinics'), 'match' => 'settings.facilities.*', 'icon' => 'bi-hospital'],
+        ['can' => 'partners.manage', 'route' => 'settings.partners.index', 'label' => __('settings.partners'), 'match' => 'settings.partners.*', 'icon' => 'bi-building'],
+        ['can' => 'roles.manage', 'route' => 'settings.roles.index', 'label' => __('settings.roles'), 'match' => 'settings.roles.*', 'icon' => 'bi-shield-lock'],
+        ['can' => 'languages.manage', 'route' => 'settings.languages.index', 'label' => __('settings.languages'), 'match' => 'settings.languages.*', 'icon' => 'bi-translate'],
+        ['can' => 'settings.manage', 'route' => 'settings.consent.index', 'label' => __('settings.consent'), 'match' => 'settings.consent.*', 'icon' => 'bi-file-earmark-check'],
+        ['can' => 'settings.manage', 'route' => 'settings.system.index', 'label' => __('settings.system'), 'match' => 'settings.system.*', 'icon' => 'bi-sliders'],
+        ['can' => 'lookups.manage', 'route' => 'settings.lookups.index', 'label' => __('settings.lookups'), 'match' => 'settings.lookups.*', 'icon' => 'bi-list-ul'],
+        ['can' => 'schedule_templates.manage', 'route' => 'settings.schedules.index', 'label' => __('settings.schedules'), 'match' => 'settings.schedules.*', 'icon' => 'bi-calendar2-week'],
+        ['can' => 'message_templates.manage', 'route' => 'settings.messages.index', 'label' => __('settings.messages'), 'match' => 'settings.messages.*', 'icon' => 'bi-chat-dots'],
+        ['can' => 'message_templates.manage', 'route' => 'settings.tips.index', 'label' => __('settings.tips'), 'match' => 'settings.tips.*', 'icon' => 'bi-lightbulb'],
     ];
     $showSettings = collect($settingsLinks)->contains(fn ($link) => auth()->user()?->can($link['can']) || auth()->user()?->can('lookups.approve_clinical') && str_contains($link['route'], 'lookups') || auth()->user()?->can('schedule_templates.approve') && str_contains($link['route'], 'schedules') || auth()->user()?->can('message_templates.approve') && (str_contains($link['route'], 'messages') || str_contains($link['route'], 'tips')) || auth()->user()?->can('lookups.approve_clinical') && str_contains($link['route'], 'consent'));
 @endphp
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+<aside class="app-sidebar shadow" data-bs-theme="dark">
     <div class="sidebar-brand">
         <a href="{{ route('dashboard') }}" class="brand-link">
             @if (! empty($branding['logo_path']))
                 <img src="{{ asset('storage/'.$branding['logo_path']) }}" alt="{{ $branding['app_name'] ?? config('app.name') }}" class="brand-image opacity-75 shadow" style="max-height: 33px;">
             @endif
-            <span class="brand-text fw-light">{{ $branding['app_name'] ?? config('app.name') }}</span>
+            <span class="brand-text">{{ $branding['app_name'] ?? config('app.name') }}</span>
         </a>
     </div>
     <div class="sidebar-wrapper">
@@ -125,7 +125,7 @@
                                 @if ($allowed)
                                     <li class="nav-item">
                                         <a href="{{ route($link['route']) }}" class="nav-link {{ request()->routeIs($link['match']) ? 'active' : '' }}">
-                                            <i class="nav-icon bi bi-circle"></i>
+                                            <i class="nav-icon bi {{ $link['icon'] }}"></i>
                                             <p>{{ $link['label'] }}</p>
                                         </a>
                                     </li>
