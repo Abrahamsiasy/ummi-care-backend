@@ -40,6 +40,14 @@
                         </a>
                     </li>
                 @endcan
+                @can('babies.view')
+                    <li class="nav-item">
+                        <a href="{{ route('babies.index') }}" class="nav-link {{ request()->routeIs('babies.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-emoji-smile"></i>
+                            <p>{{ __('babies.babies') }}</p>
+                        </a>
+                    </li>
+                @endcan
                 @can('users.view')
                     <li class="nav-item">
                         <a href="{{ route('staff.index') }}" class="nav-link {{ request()->routeIs('staff.index') || request()->routeIs('staff.show') || request()->routeIs('staff.create') || request()->routeIs('staff.edit') ? 'active' : '' }}">

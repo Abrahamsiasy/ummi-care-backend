@@ -135,6 +135,11 @@ class MotherController extends Controller
             return response()->json(['data' => ['id' => $mother->id, 'mother_number' => $mother->mother_number]], 201);
         }
 
+        $pregnancy = $mother->pregnancies()->latest('id')->first();
+        if ($pregnancy?->status->value === 'delivered' && ! $pregnancy->delivery) {
+            return redirect()->route('deliveries.create', $mother)->with('success', __('mothers.registered'));
+        }
+
         return redirect()->route('mothers.show', $mother)->with('success', __('mothers.registered'));
     }
 
@@ -150,7 +155,8 @@ class MotherController extends Controller
 
         $mother->load([
             'facility', 'area', 'primaryMidwife', 'consents', 'obstetricHistory',
-            'pregnancies.riskFactors.factor', 'activePregnancy.riskFactors.factor',
+            'pregnancies.riskFactors.factor', 'pregnancies.delivery.babies', 'activePregnancy.riskFactors.factor',
+            'deliveries.babies', 'babies',
             'activeMidwifeAssignments.midwife', 'midwifeAssignments.midwife',
             'conditions.type', 'allergies.type', 'medications.catalog',
             'complications.type', 'vaccinations.vaccine', 'transfers',

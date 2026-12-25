@@ -150,6 +150,16 @@ class Mother extends Model
         return $this->hasMany(Pregnancy::class);
     }
 
+    public function deliveries(): HasMany
+    {
+        return $this->hasMany(Delivery::class);
+    }
+
+    public function babies(): HasMany
+    {
+        return $this->hasMany(Baby::class);
+    }
+
     public function activePregnancy(): HasOne
     {
         return $this->hasOne(Pregnancy::class)->where('status', 'active');

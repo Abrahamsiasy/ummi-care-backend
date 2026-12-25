@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             MessageTemplateSeeder::class,
             WeeklyTipSeeder::class,
             SuperAdminSeeder::class,
+            GrowthStandardSeeder::class,
         ]);
     }
 }

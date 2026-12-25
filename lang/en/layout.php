@@ -5,6 +5,7 @@ return [
     'settings' => 'Settings',
     'staff' => 'Staff',
     'mothers' => 'Mothers',
+    'babies' => 'Babies',
     'my_profile' => 'My profile',
     'expiring_documents' => 'Expiring documents',
     'language' => 'Language',

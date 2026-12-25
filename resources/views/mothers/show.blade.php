@@ -9,7 +9,7 @@
     @endif
     <x-card :title="$mother->displayName().' · '.($mother->mother_number ?? __('mothers.pending_number'))" class="mb-3">
         <ul class="nav nav-tabs mb-3">
-            @foreach (['summary','profile','midwives','consents','pregnancies','history','medications','allergies','complications','vaccinations','schedule','visits','messages'] as $name)
+            @foreach (['summary','profile','midwives','consents','pregnancies','deliveries','history','medications','allergies','complications','vaccinations','schedule','visits','messages'] as $name)
                 <li class="nav-item"><a class="nav-link {{ $tab === $name ? 'active' : '' }}" href="{{ route('mothers.show', [$mother, 'tab' => $name]) }}">{{ __('mothers.'.$name) }}</a></li>
             @endforeach
             @can('audit.view')
@@ -120,6 +120,34 @@
                     </form>
                 @endcan
             @endif
+        @endif
+
+        @if ($tab === 'deliveries')
+            @can('create', [\App\Models\Delivery::class, $mother])
+                @if ($mother->pregnancies->contains(fn ($pregnancy) => in_array($pregnancy->status->value, ['active', 'delivered'], true) && ! $pregnancy->delivery))
+                    <a class="btn btn-primary mb-3" href="{{ route('deliveries.create', $mother) }}">{{ __('babies.record_delivery') }}</a>
+                @endif
+            @endcan
+            @forelse ($mother->deliveries as $delivery)
+                <p>{{ $delivery->delivery_date?->toDateString() }} · {{ $delivery->delivery_mode->value }} · {{ $delivery->mother_outcome->value }}</p>
+                <ul>
+                    @foreach ($delivery->babies as $baby)
+                        <li><a href="{{ route('babies.show', $baby) }}">{{ $baby->baby_number ?? __('babies.pending_number') }}</a> · {{ $baby->displayName() }} · {{ $baby->status->value }}</li>
+                    @endforeach
+                </ul>
+                @can('update', $delivery)
+                    <a class="btn btn-outline-secondary btn-sm" href="{{ route('deliveries.edit', $delivery) }}">{{ __('mothers.saved') }}</a>
+                @endcan
+                @can('delete', $delivery)
+                    <form class="d-inline" method="POST" action="{{ route('deliveries.destroy', $delivery) }}">
+                        @csrf
+                        @method('DELETE')
+                        <button class="btn btn-outline-danger btn-sm">{{ __('layout.delete') }}</button>
+                    </form>
+                @endcan
+            @empty
+                <p>{{ __('babies.no_delivery') }}</p>
+            @endforelse
         @endif
 
         @if ($tab === 'history')

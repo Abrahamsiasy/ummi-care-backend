@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Pregnancy extends Model
 {
@@ -47,6 +48,16 @@ class Pregnancy extends Model
     public function riskFactors(): HasMany
     {
         return $this->hasMany(MotherRiskFactor::class);
+    }
+
+    public function delivery(): HasOne
+    {
+        return $this->hasOne(Delivery::class);
+    }
+
+    public function babies(): HasMany
+    {
+        return $this->hasMany(Baby::class, 'mother_id', 'mother_id');
     }
 
     /**

@@ -27,6 +27,7 @@ return [
     'midwives' => 'Midwives',
     'consents' => 'Consents',
     'pregnancies' => 'Pregnancies',
+    'deliveries' => 'Delivery and babies',
     'history' => 'History and conditions',
     'medications' => 'Medications',
     'allergies' => 'Allergies',

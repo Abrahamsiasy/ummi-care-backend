@@ -6,15 +6,19 @@ use App\Enums\RoleName;
 use App\Models\Allergy;
 use App\Models\AllergyType;
 use App\Models\Area;
+use App\Models\Baby;
 use App\Models\Complication;
 use App\Models\ComplicationType;
 use App\Models\ConditionType;
 use App\Models\Consent;
 use App\Models\ConsentText;
 use App\Models\DangerSign;
+use App\Models\Delivery;
 use App\Models\Facility;
 use App\Models\FacilityType;
+use App\Models\GrowthMeasurement;
 use App\Models\HealthCondition;
+use App\Models\Illness;
 use App\Models\IllnessType;
 use App\Models\LabTestType;
 use App\Models\Language;
@@ -122,6 +126,10 @@ class AppServiceProvider extends ServiceProvider
             'mother_risk_factor' => MotherRiskFactor::class,
             'mother_midwife_assignment' => MotherMidwifeAssignment::class,
             'mother_transfer' => MotherTransfer::class,
+            'delivery' => Delivery::class,
+            'baby' => Baby::class,
+            'growth_measurement' => GrowthMeasurement::class,
+            'illness' => Illness::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {

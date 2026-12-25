@@ -3,8 +3,10 @@
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
+use App\Http\Controllers\BabyController;
 use App\Http\Controllers\ConsentTextController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ExpiringDocumentController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\LanguageController;
@@ -93,6 +95,26 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/mothers/{mother}/transfer', [MotherRecordController::class, 'transferForm'])->name('mothers.transfer');
     Route::post('/mothers/{mother}/transfer', [MotherRecordController::class, 'transfer'])->name('mothers.transfer.store');
     Route::post('/mothers/{mother}/status', [MotherRecordController::class, 'changeStatus'])->name('mothers.status');
+    Route::get('/mothers/{mother}/deliveries/create', [DeliveryController::class, 'create'])->name('deliveries.create');
+    Route::post('/mothers/{mother}/deliveries', [DeliveryController::class, 'store'])->name('deliveries.store');
+    Route::get('/deliveries/{delivery}/edit', [DeliveryController::class, 'edit'])->name('deliveries.edit');
+    Route::put('/deliveries/{delivery}', [DeliveryController::class, 'update'])->name('deliveries.update');
+    Route::delete('/deliveries/{delivery}', [DeliveryController::class, 'destroy'])->name('deliveries.destroy');
+    Route::post('/deliveries/{delivery}/babies', [DeliveryController::class, 'addBaby'])->name('deliveries.babies.store');
+
+    Route::get('/babies', [BabyController::class, 'index'])->name('babies.index');
+    Route::get('/babies/{baby}', [BabyController::class, 'show'])->name('babies.show');
+    Route::put('/babies/{baby}', [BabyController::class, 'update'])->name('babies.update');
+    Route::put('/babies/{baby}/birth', [BabyController::class, 'updateBirth'])->name('babies.birth');
+    Route::post('/babies/{baby}/status', [BabyController::class, 'changeStatus'])->name('babies.status');
+    Route::post('/babies/{baby}/growth', [BabyController::class, 'storeGrowth'])->name('babies.growth.store');
+    Route::post('/babies/{baby}/illnesses', [BabyController::class, 'storeIllness'])->name('babies.illnesses.store');
+    Route::post('/babies/{baby}/conditions', [BabyController::class, 'storeCondition'])->name('babies.conditions.store');
+    Route::post('/babies/{baby}/allergies', [BabyController::class, 'storeAllergy'])->name('babies.allergies.store');
+    Route::post('/babies/{baby}/medications', [BabyController::class, 'storeMedication'])->name('babies.medications.store');
+    Route::post('/babies/{baby}/complications', [BabyController::class, 'storeComplication'])->name('babies.complications.store');
+    Route::post('/babies/{baby}/vaccinations', [BabyController::class, 'storeVaccination'])->name('babies.vaccinations.store');
+    Route::delete('/babies/{baby}', [BabyController::class, 'destroy'])->name('babies.destroy');
 
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::post('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');

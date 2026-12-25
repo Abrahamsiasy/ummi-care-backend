@@ -2,6 +2,9 @@
 
 namespace App\Services\Mothers;
 
+use App\Enums\BabyStatus;
+use App\Enums\BirthOutcome;
+use App\Enums\ComplicationAppliesTo;
 use App\Enums\MedicationStatus;
 use App\Enums\PersonAppliesTo;
 use App\Enums\RecordStatus;
@@ -13,6 +16,7 @@ use App\Events\SevereComplicationRecorded;
 use App\Exceptions\DomainException;
 use App\Models\Allergy;
 use App\Models\AllergyType;
+use App\Models\Baby;
 use App\Models\Complication;
 use App\Models\ComplicationType;
 use App\Models\ConditionType;
@@ -77,7 +81,7 @@ class HealthRecordService
      */
     public function addCondition(Model $subject, array $data): HealthCondition
     {
-        $this->assertSubjectWritable($subject);
+        $this->assertSubjectWritable($subject, true);
         $type = ConditionType::query()->findOrFail($data['condition_type_id']);
         $this->assertApplies($type->applies_to, $subject);
         if ($type->code === 'other' && blank($data['other_name'] ?? null)) {
@@ -140,7 +144,7 @@ class HealthRecordService
             'is_active' => true,
         ]);
 
-        if ($subject instanceof Mother) {
+        if ($subject instanceof Mother || $subject instanceof Baby) {
             $subject->update(['no_known_allergies' => false]);
         }
 
@@ -237,7 +241,10 @@ class HealthRecordService
     {
         $this->assertSubjectWritable($subject);
         $type = ComplicationType::query()->findOrFail($data['complication_type_id']);
-        if ($subject instanceof Mother && $type->applies_to->value === 'baby') {
+        if ($subject instanceof Mother && $type->applies_to === ComplicationAppliesTo::Baby) {
+            throw new DomainException(__('mothers.complication_wrong_subject'));
+        }
+        if ($subject instanceof Baby && $type->applies_to !== ComplicationAppliesTo::Baby) {
             throw new DomainException(__('mothers.complication_wrong_subject'));
         }
         if (Carbon::parse($data['detected_date'])->isFuture()) {
@@ -299,6 +306,9 @@ class HealthRecordService
         }
         if (Carbon::parse($data['given_date'])->isFuture()) {
             throw new DomainException(__('mothers.date_in_future'));
+        }
+        if ($subject instanceof Baby && Carbon::parse($data['given_date'])->lt($subject->birth_date)) {
+            throw new DomainException(__('babies.vaccine_before_birth'));
         }
 
         if (($data['source'] ?? null) === VaccinationSource::GivenByProject->value
@@ -382,10 +392,18 @@ class HealthRecordService
         }
     }
 
-    private function assertSubjectWritable(Model $subject): void
+    private function assertSubjectWritable(Model $subject, bool $allowStillbirthCondition = false): void
     {
         if ($subject instanceof Mother) {
             $this->assertWritable($subject);
+        }
+        if ($subject instanceof Baby) {
+            if (! $subject->mother->hasDataStorageConsent()) {
+                throw new DomainException(__('mothers.no_health_consent'));
+            }
+            if (! $allowStillbirthCondition && ($subject->birth_outcome === BirthOutcome::Stillbirth || $subject->status === BabyStatus::NotApplicable)) {
+                throw new DomainException(__('babies.stillbirth_no_follow_up'));
+            }
         }
     }
 

@@ -111,6 +111,7 @@ class Settings
             'clinical.birth_count_min_weeks' => 28,
             'clinical.muac_from_months' => 6,
             'growth.weight_drop_after_days' => 14,
+            'deliveries.recorded_late_after_days' => 7,
             'branding.app_name' => 'Ummi Care',
             'branding.logo_path' => null,
             'branding.favicon_path' => null,

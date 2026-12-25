@@ -83,6 +83,7 @@ class SystemSettingSeeder extends Seeder
             'clinical.birth_count_min_weeks' => [SettingType::Int, 'clinical', 'Minimum weeks for a birth to count.'],
             'clinical.muac_from_months' => [SettingType::Int, 'clinical', 'Age in months when MUAC is recorded.'],
             'growth.weight_drop_after_days' => [SettingType::Int, 'growth', 'Days after which a weight drop warns.'],
+            'deliveries.recorded_late_after_days' => [SettingType::Int, 'deliveries', 'Days after which a delivery is recorded late.'],
             'branding.app_name' => [SettingType::String, 'branding', 'Application name shown in the layout.'],
             'branding.logo_path' => [SettingType::String, 'branding', 'Logo file on the public disk.'],
             'branding.favicon_path' => [SettingType::String, 'branding', 'Favicon file on the public disk.'],
