@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AreaController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\BabyController;
@@ -18,6 +19,8 @@ use App\Http\Controllers\MotherRecordController;
 use App\Http\Controllers\PartnerOrganizationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReferralController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\ScheduleTemplateController;
@@ -54,6 +57,15 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/password/change', [PasswordController::class, 'update'])->name('password.change.update');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::post('/reports/partner', [ReportController::class, 'partner'])->name('reports.partner');
+    Route::get('/reports/exports', [ReportExportController::class, 'index'])->name('reports.exports.index');
+    Route::get('/reports/exports/{export}/download', [ReportExportController::class, 'download'])->name('reports.exports.download');
+    Route::get('/reports/{report}', [ReportController::class, 'show'])->name('reports.show');
+    Route::post('/reports/{report}/export', [ReportController::class, 'export'])->name('reports.export');
+
+    Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
 
     Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
     Route::get('/staff/create', [StaffController::class, 'create'])->name('staff.create');

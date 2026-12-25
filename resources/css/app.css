@@ -313,3 +313,10 @@ body {
     font-size: 0.9rem;
     font-weight: 650;
 }
+
+.uc-report-bar {
+    background: var(--uc-primary, #0d6efd);
+    border-radius: 999px;
+    height: 0.55rem;
+    min-width: 0.4rem;
+}

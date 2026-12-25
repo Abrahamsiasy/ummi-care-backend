@@ -20,4 +20,6 @@ return [
     'footer' => 'Ummi Care',
     'home' => 'Home',
     'messages' => 'Messages',
+    'reports' => 'Reports',
+    'audit' => 'Audit log',
 ];

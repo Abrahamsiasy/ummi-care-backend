@@ -98,6 +98,22 @@
                         </a>
                     </li>
                 @endcan
+                @if (auth()->user()?->can('reports.view_identifiable') || auth()->user()?->can('reports.view_aggregate'))
+                    <li class="nav-item">
+                        <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-bar-chart"></i>
+                            <p>{{ __('reports.reports') }}</p>
+                        </a>
+                    </li>
+                @endif
+                @can('audit.view')
+                    <li class="nav-item">
+                        <a href="{{ route('audit.index') }}" class="nav-link {{ request()->routeIs('audit.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-journal-text"></i>
+                            <p>{{ __('reports.audit') }}</p>
+                        </a>
+                    </li>
+                @endcan
                 @can('staff_documents.verify')
                     <li class="nav-item">
                         <a href="{{ route('staff.expiring') }}" class="nav-link {{ request()->routeIs('staff.expiring') ? 'active' : '' }}">

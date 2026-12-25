@@ -226,6 +226,7 @@
         @endif
 
         @if ($tab === 'activity')
+            <p><a href="{{ route('audit.index', ['record_type' => 'baby', 'record_id' => $baby->id]) }}">{{ __('reports.open_audit') }}</a></p>
             <x-table :headers="[__('staff.when'), __('staff.action'), __('staff.record')]" :paginator="$auditRows">
                 @foreach ($auditRows as $row)
                     <tr>

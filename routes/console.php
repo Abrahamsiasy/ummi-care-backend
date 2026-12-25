@@ -3,6 +3,7 @@
 use App\Services\Mothers\HealthRecordService;
 use App\Services\Mothers\MotherAssignmentService;
 use App\Services\ReferralService;
+use App\Services\ReportExportService;
 use App\Services\StaffDocumentService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -82,6 +83,17 @@ Schedule::command('sms:queue-weekly-tips')
 
 Schedule::command('sms:dispatch')
     ->everyFiveMinutes()
+    ->timezone(config('app.display_timezone', 'Africa/Juba'))
+    ->withoutOverlapping()
+    ->onOneServer();
+
+Artisan::command('exports:expire', function () {
+    $count = app(ReportExportService::class)->expire();
+    $this->info('Expired report exports: '.$count);
+})->purpose('Expire report export download links after 24 hours');
+
+Schedule::command('exports:expire')
+    ->hourly()
     ->timezone(config('app.display_timezone', 'Africa/Juba'))
     ->withoutOverlapping()
     ->onOneServer();

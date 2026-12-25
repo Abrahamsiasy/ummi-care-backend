@@ -90,7 +90,8 @@ Rules:
 | libphonenumber-for-php (giggsey/libphonenumber-for-php) | phone validation and E.164 format | DEFAULT |
 | dedoc/scramble | API documentation (module 10), local and staging only | DEFAULT |
 | pragmarx/google2fa-laravel + bacon/bacon-qr-code | two-factor login with an authenticator app (section 11) | DECIDED default (TC-08) |
-| Excel/CSV export package | exports (module 9), chosen when module 9 starts | technical choice in module 9 |
+| phpoffice/phpspreadsheet | Excel exports (module 9). OpenSpout needs PHP 8.3+ and the PHP 8.2-compatible releases have a security advisory. CSV uses PHP native fputcsv. | DECIDED for module 9 |
+| barryvdh/laravel-dompdf | Partner monthly PDF report (module 9) | DECIDED for module 9 |
 
 Do not install anything else without adding it to this table.
 

@@ -9,6 +9,7 @@ use App\Models\AllergyType;
 use App\Models\AncDetail;
 use App\Models\AncFetalObservation;
 use App\Models\Area;
+use App\Models\AuditLog;
 use App\Models\Baby;
 use App\Models\BabyCheckupDetail;
 use App\Models\Complication;
@@ -44,6 +45,7 @@ use App\Models\PncDetail;
 use App\Models\Pregnancy;
 use App\Models\Referral;
 use App\Models\ReferralReason;
+use App\Models\ReportExport;
 use App\Models\RiskFactor;
 use App\Models\ScheduleItem;
 use App\Models\ScheduleTemplate;
@@ -65,7 +67,9 @@ use App\Models\Visit;
 use App\Models\VisitDangerSign;
 use App\Models\WeeklyTip;
 use App\Notifications\Channels\SmsChannel;
+use App\Policies\AuditLogPolicy;
 use App\Policies\LookupPolicy;
+use App\Policies\ReportExportPolicy;
 use App\Policies\RolePolicy;
 use App\Services\LookupService;
 use App\Services\Settings;
@@ -107,6 +111,8 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Gate::policy(Role::class, RolePolicy::class);
+        Gate::policy(ReportExport::class, ReportExportPolicy::class);
+        Gate::policy(AuditLog::class, AuditLogPolicy::class);
 
         foreach (LookupRegistry::all() as $model) {
             Gate::policy($model, LookupPolicy::class);
@@ -174,6 +180,7 @@ class AppServiceProvider extends ServiceProvider
             'sms_message' => SmsMessage::class,
             'sms_delivery_receipt' => SmsDeliveryReceipt::class,
             'sms_inbound_message' => SmsInboundMessage::class,
+            'report_export' => ReportExport::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {
