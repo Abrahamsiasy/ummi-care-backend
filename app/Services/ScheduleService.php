@@ -185,11 +185,10 @@ class ScheduleService
     public function undoVisit(?int $visitId, ?int $scheduleItemId = null): void
     {
         $query = ScheduleItem::query()->where('completed_by', ScheduleCompletedBy::Visit);
-        if ($scheduleItemId) {
+        if ($visitId) {
+            $query->where('completed_visit_id', $visitId);
+        } elseif ($scheduleItemId) {
             $query->whereKey($scheduleItemId);
-        } elseif ($visitId) {
-            // completed_visit_id is added in module 7.
-            return;
         } else {
             return;
         }
@@ -306,6 +305,7 @@ class ScheduleService
         ]);
 
         $this->audit->write(AuditAction::Updated, $item, null, ['cancel_note' => $note]);
+        app(FollowupService::class)->resolveForItem($item->fresh(), 'cancelled');
 
         return $item->fresh();
     }
@@ -577,6 +577,7 @@ class ScheduleService
                             'cancel_reason' => ScheduleCancelReason::PastCatchUpAge,
                             'status_changed_at' => now(),
                         ]);
+                        app(FollowupService::class)->resolveForItem($item->fresh(), 'cancelled');
                     }
                 }
             });
@@ -595,6 +596,8 @@ class ScheduleService
             'status_changed_at' => now(),
         ]);
 
+        app(FollowupService::class)->resolveForItem($item->fresh(), 'completed');
+
         return $item->fresh();
     }
 
@@ -609,6 +612,7 @@ class ScheduleService
             'status' => $status,
             'completed_by' => null,
             'completed_on' => null,
+            'completed_visit_id' => null,
             'completed_vaccination_id' => null,
             'completed_late' => false,
             'missed_on' => $status === ScheduleItemStatus::Missed ? ($item->missed_on ?? Today::parse($item->window_end)->addDay()->toDateString()) : $item->missed_on,
@@ -717,6 +721,7 @@ class ScheduleService
                 'cancel_reason' => $reason,
                 'status_changed_at' => now(),
             ]);
+            app(FollowupService::class)->resolveForItem($item->fresh(), 'cancelled');
         });
     }
 

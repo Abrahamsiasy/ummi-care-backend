@@ -61,6 +61,8 @@ class IllnessService
                 'treated_at' => $data['treated_at'],
                 'outcome' => $outcome,
                 'resolved_date' => $data['resolved_date'] ?? null,
+                'visit_id' => $data['visit_id'] ?? null,
+                'referral_id' => $data['referral_id'] ?? null,
             ]);
 
             if ($outcome === IllnessOutcome::Died && $baby->fresh()->status !== BabyStatus::Died) {

@@ -8,6 +8,9 @@
         <div class="alert alert-info">{{ __('mothers.history_warning') }}</div>
     @endif
     <x-card :title="$mother->displayName().' · '.($mother->mother_number ?? __('mothers.pending_number'))" class="mb-3">
+        @if ($mother->phone_may_be_wrong)
+            <p><span class="badge text-bg-warning">{{ __('visits.phone_may_be_wrong') }}</span></p>
+        @endif
         <ul class="nav nav-tabs mb-3">
             @foreach (['summary','profile','midwives','consents','pregnancies','deliveries','history','medications','allergies','complications','vaccinations','schedule','visits','messages'] as $name)
                 <li class="nav-item"><a class="nav-link {{ $tab === $name ? 'active' : '' }}" href="{{ route('mothers.show', [$mother, 'tab' => $name]) }}">{{ __('mothers.'.$name) }}</a></li>
@@ -47,7 +50,9 @@
         @endif
 
         @if ($tab === 'profile')
-            <p>{{ __('mothers.phone') }}: {{ $mother->phone ?? '—' }}</p>
+            <p>{{ __('mothers.phone') }}: {{ $mother->phone ?? '—' }}
+                @if ($mother->phone_may_be_wrong)<span class="badge text-bg-warning">{{ __('visits.phone_may_be_wrong') }}</span>@endif
+            </p>
             <p>{{ __('mothers.age') }}: {{ $mother->ageYears() }}</p>
             <p>{{ __('mothers.area') }}: {{ $mother->area?->name }}</p>
             @can('update', $mother)
@@ -244,7 +249,10 @@
             @endcan
         @endif
 
-        @if (in_array($tab, ['visits', 'messages'], true))
+        @if ($tab === 'visits')
+            @include('visits._tab', ['visits' => $visits, 'createParams' => ['mother_id' => $mother->id]])
+        @endif
+        @if ($tab === 'messages')
             <p>{{ __('mothers.later_module') }}</p>
         @endif
 

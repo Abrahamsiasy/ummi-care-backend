@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\ExpiringDocumentController;
 use App\Http\Controllers\FacilityController;
+use App\Http\Controllers\FollowupController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\MessageTemplateController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\MotherController;
 use App\Http\Controllers\MotherRecordController;
 use App\Http\Controllers\PartnerOrganizationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\ScheduleTemplateController;
@@ -23,6 +25,7 @@ use App\Http\Controllers\StaffAssignmentController;
 use App\Http\Controllers\StaffController;
 use App\Http\Controllers\StaffDocumentController;
 use App\Http\Controllers\SystemSettingController;
+use App\Http\Controllers\VisitController;
 use App\Http\Controllers\WeeklyTipController;
 use Illuminate\Support\Facades\Route;
 
@@ -116,6 +119,25 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/babies/{baby}/complications', [BabyController::class, 'storeComplication'])->name('babies.complications.store');
     Route::post('/babies/{baby}/vaccinations', [BabyController::class, 'storeVaccination'])->name('babies.vaccinations.store');
     Route::delete('/babies/{baby}', [BabyController::class, 'destroy'])->name('babies.destroy');
+
+    Route::get('/visits', [VisitController::class, 'index'])->name('visits.index');
+    Route::get('/visits/create', [VisitController::class, 'create'])->name('visits.create');
+    Route::post('/visits', [VisitController::class, 'store'])->name('visits.store');
+    Route::get('/visits/joint', [VisitController::class, 'createJoint'])->name('visits.joint.create');
+    Route::post('/visits/joint', [VisitController::class, 'storeJoint'])->name('visits.joint.store');
+    Route::get('/visits/{visit}', [VisitController::class, 'show'])->name('visits.show');
+    Route::get('/visits/{visit}/edit', [VisitController::class, 'edit'])->name('visits.edit');
+    Route::put('/visits/{visit}', [VisitController::class, 'update'])->name('visits.update');
+    Route::delete('/visits/{visit}', [VisitController::class, 'destroy'])->name('visits.destroy');
+    Route::post('/visits/{visit}/review-duplicate', [VisitController::class, 'reviewDuplicate'])->name('visits.duplicate');
+
+    Route::get('/referrals', [ReferralController::class, 'index'])->name('referrals.index');
+    Route::get('/referrals/{referral}', [ReferralController::class, 'show'])->name('referrals.show');
+    Route::put('/referrals/{referral}', [ReferralController::class, 'update'])->name('referrals.update');
+
+    Route::get('/followups', [FollowupController::class, 'index'])->name('followups.index');
+    Route::post('/followups/{followup}/attempts', [FollowupController::class, 'storeAttempt'])->name('followups.attempt');
+    Route::post('/followups/{followup}/close', [FollowupController::class, 'close'])->name('followups.close');
 
     Route::get('/schedules/worklist', [ScheduleController::class, 'worklist'])->name('schedules.worklist');
     Route::get('/schedules/pending', [ScheduleController::class, 'pending'])->name('schedules.pending');

@@ -30,6 +30,7 @@ class MotherService
         }
 
         $phone = array_key_exists('phone', $data) ? Phone::normalise($data['phone']) : $mother->phone;
+        $phoneChanged = array_key_exists('phone', $data) && $phone !== $mother->phone;
 
         $mother->update([
             'first_name' => isset($data['first_name']) ? trim($data['first_name']) : $mother->first_name,
@@ -55,6 +56,7 @@ class MotherService
             'blood_group' => $data['blood_group'] ?? $mother->blood_group,
             'no_known_allergies' => $data['no_known_allergies'] ?? $mother->no_known_allergies,
             'notes' => $data['notes'] ?? $mother->notes,
+            'phone_may_be_wrong' => $phoneChanged ? false : $mother->phone_may_be_wrong,
         ]);
 
         return $mother->fresh();

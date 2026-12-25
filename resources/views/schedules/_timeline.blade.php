@@ -12,8 +12,8 @@
             <td>{{ $item->window_start?->toDateString() }} – {{ $item->window_end?->toDateString() }}</td>
             <td><span class="badge text-bg-secondary">{{ $item->status->value }}</span></td>
             <td>
-                @if ($item->completed_by?->value === 'visit')
-                    {{ __('schedule.visit_placeholder') }}
+                @if ($item->completed_visit_id)
+                    <a href="{{ route('visits.show', $item->completed_visit_id) }}">{{ __('schedule.visit') }}</a>
                 @else
                     {{ $item->completed_by?->value ?? '—' }}
                 @endif

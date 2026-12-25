@@ -5,8 +5,11 @@ namespace App\Providers;
 use App\Enums\RoleName;
 use App\Models\Allergy;
 use App\Models\AllergyType;
+use App\Models\AncDetail;
+use App\Models\AncFetalObservation;
 use App\Models\Area;
 use App\Models\Baby;
+use App\Models\BabyCheckupDetail;
 use App\Models\Complication;
 use App\Models\ComplicationType;
 use App\Models\ConditionType;
@@ -16,16 +19,19 @@ use App\Models\DangerSign;
 use App\Models\Delivery;
 use App\Models\Facility;
 use App\Models\FacilityType;
+use App\Models\FollowupAttempt;
 use App\Models\GrowthMeasurement;
 use App\Models\HealthCondition;
 use App\Models\Illness;
 use App\Models\IllnessType;
+use App\Models\LabResult;
 use App\Models\LabTestType;
 use App\Models\Language;
 use App\Models\Lookup;
 use App\Models\Medication;
 use App\Models\MedicationCatalog;
 use App\Models\MessageTemplate;
+use App\Models\MissedVisitFollowup;
 use App\Models\MissedVisitReason;
 use App\Models\Mother;
 use App\Models\MotherMidwifeAssignment;
@@ -33,7 +39,9 @@ use App\Models\MotherRiskFactor;
 use App\Models\MotherTransfer;
 use App\Models\ObstetricHistory;
 use App\Models\PartnerOrganization;
+use App\Models\PncDetail;
 use App\Models\Pregnancy;
+use App\Models\Referral;
 use App\Models\ReferralReason;
 use App\Models\RiskFactor;
 use App\Models\ScheduleItem;
@@ -49,6 +57,8 @@ use App\Models\SystemSetting;
 use App\Models\User;
 use App\Models\Vaccination;
 use App\Models\Vaccine;
+use App\Models\Visit;
+use App\Models\VisitDangerSign;
 use App\Models\WeeklyTip;
 use App\Policies\LookupPolicy;
 use App\Policies\RolePolicy;
@@ -132,6 +142,16 @@ class AppServiceProvider extends ServiceProvider
             'growth_measurement' => GrowthMeasurement::class,
             'illness' => Illness::class,
             'schedule_item' => ScheduleItem::class,
+            'visit' => Visit::class,
+            'anc_detail' => AncDetail::class,
+            'anc_fetal_observation' => AncFetalObservation::class,
+            'pnc_detail' => PncDetail::class,
+            'baby_checkup_detail' => BabyCheckupDetail::class,
+            'lab_result' => LabResult::class,
+            'visit_danger_sign' => VisitDangerSign::class,
+            'referral' => Referral::class,
+            'missed_visit_followup' => MissedVisitFollowup::class,
+            'followup_attempt' => FollowupAttempt::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {

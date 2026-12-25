@@ -15,6 +15,7 @@ use App\Models\IllnessType;
 use App\Models\MedicationCatalog;
 use App\Models\User;
 use App\Models\Vaccine;
+use App\Models\Visit;
 use App\Services\Babies\BabyService;
 use App\Services\Babies\DeliveryService;
 use App\Services\Babies\GrowthService;
@@ -129,6 +130,7 @@ class BabyController extends Controller
             'complicationTypes' => ComplicationType::query()->where('is_active', true)->where('applies_to', 'baby')->orderBy('name')->get(),
             'vaccines' => Vaccine::query()->where('is_active', true)->where('applies_to', 'baby')->orderBy('name')->get(),
             'scheduleItems' => $tab === 'schedule' ? $this->schedules->forSubject($baby) : collect(),
+            'visits' => $tab === 'visits' ? Visit::query()->where('baby_id', $baby->id)->with(['scheduleItem', 'performedBy'])->latest('visit_date')->get() : collect(),
             'schedulePending' => $baby->schedule_status?->value === 'pending',
             'illnessTypes' => IllnessType::query()->where('is_active', true)->orderBy('name')->get(),
             'auditRows' => $tab === 'activity'

@@ -85,7 +85,7 @@ class ScheduleQueries
      */
     public function worklist(User $user, array $filters = []): Builder
     {
-        $query = $this->scoped($user)->with(['mother.facility', 'baby']);
+        $query = $this->scoped($user)->with(['mother.facility', 'baby', 'followup', 'completedVisit']);
 
         if (! empty($filters['facility_id'])) {
             $query->whereHas('mother', fn (Builder $mother) => $mother->where('facility_id', $filters['facility_id']));

@@ -2,6 +2,7 @@
 
 use App\Services\Mothers\HealthRecordService;
 use App\Services\Mothers\MotherAssignmentService;
+use App\Services\ReferralService;
 use App\Services\StaffDocumentService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -52,6 +53,17 @@ Schedule::command('schedule:refresh-statuses')
 
 Schedule::command('schedule:generate-pending')
     ->hourly()
+    ->timezone(config('app.display_timezone', 'Africa/Juba'))
+    ->withoutOverlapping()
+    ->onOneServer();
+
+Artisan::command('referrals:check-overdue', function () {
+    $count = app(ReferralService::class)->checkOverdue();
+    $this->info('Overdue referral notices sent: '.$count);
+})->purpose('Notify midwives and supervisors about overdue referrals');
+
+Schedule::command('referrals:check-overdue')
+    ->dailyAt('07:00')
     ->timezone(config('app.display_timezone', 'Africa/Juba'))
     ->withoutOverlapping()
     ->onOneServer();

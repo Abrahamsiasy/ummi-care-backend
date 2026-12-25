@@ -43,7 +43,7 @@
             </div>
             <div class="col-md-2"><button class="btn btn-primary">{{ __('settings.filter') }}</button></div>
         </form>
-        <x-table :headers="[__('schedule.mother_or_baby'), __('schedule.label'), __('schedule.due_date'), __('schedule.window'), __('schedule.days_overdue'), __('schedule.phone_available'), __('schedule.follow_up_placeholder')]" :paginator="$items" :empty="$items->isEmpty()">
+        <x-table :headers="[__('schedule.mother_or_baby'), __('schedule.label'), __('schedule.due_date'), __('schedule.window'), __('schedule.days_overdue'), __('schedule.phone_available'), __('schedule.follow_up_status'), __('schedule.visit')]" :paginator="$items" :empty="$items->isEmpty()">
             @foreach ($items as $item)
                 @php
                     $overdue = $item->status->value === 'missed' && $item->window_end
@@ -63,7 +63,14 @@
                     <td>{{ $item->window_end?->toDateString() }}</td>
                     <td>{{ $overdue }}</td>
                     <td>{{ $item->mother?->phone_hash ? __('schedule.yes') : __('schedule.no') }}</td>
-                    <td>{{ __('schedule.follow_up_placeholder') }}</td>
+                    <td>{{ $item->followup?->status?->value ?? '—' }}</td>
+                    <td>
+                        @if ($item->completed_visit_id)
+                            <a href="{{ route('visits.show', $item->completed_visit_id) }}">{{ __('schedule.visit') }}</a>
+                        @else
+                            —
+                        @endif
+                    </td>
                 </tr>
             @endforeach
         </x-table>

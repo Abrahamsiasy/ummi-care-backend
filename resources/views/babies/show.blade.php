@@ -222,7 +222,7 @@
         @endif
 
         @if ($tab === 'visits')
-            <p>{{ __('babies.later_module') }}</p>
+            @include('visits._tab', ['visits' => $visits, 'createParams' => ['baby_id' => $baby->id, 'mother_id' => $baby->mother_id, 'visit_type' => 'baby_checkup']])
         @endif
 
         @if ($tab === 'activity')

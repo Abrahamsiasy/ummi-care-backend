@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class ScheduleItem extends Model
@@ -98,6 +99,16 @@ class ScheduleItem extends Model
     public function vaccination(): BelongsTo
     {
         return $this->belongsTo(Vaccination::class, 'completed_vaccination_id');
+    }
+
+    public function completedVisit(): BelongsTo
+    {
+        return $this->belongsTo(Visit::class, 'completed_visit_id');
+    }
+
+    public function followup(): HasOne
+    {
+        return $this->hasOne(MissedVisitFollowup::class);
     }
 
     public function isOpen(): bool

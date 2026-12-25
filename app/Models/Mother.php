@@ -41,6 +41,7 @@ class Mother extends Model
             'can_read_sms' => 'boolean',
             'no_known_allergies' => 'boolean',
             'is_high_risk' => 'boolean',
+            'phone_may_be_wrong' => 'boolean',
             'phone_type' => PhoneType::class,
             'phone_owner' => PhoneOwner::class,
             'marital_status' => MaritalStatus::class,

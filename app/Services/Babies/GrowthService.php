@@ -92,6 +92,7 @@ class GrowthService
             'length_for_age_z' => $lfa,
             'weight_for_length_z' => $wfl,
             'notes' => $data['notes'] ?? null,
+            'visit_id' => $data['visit_id'] ?? null,
         ]);
 
         $dropAfter = (int) Settings::get('growth.weight_drop_after_days', 14);
