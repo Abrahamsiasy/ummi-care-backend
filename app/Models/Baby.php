@@ -6,6 +6,7 @@ use App\Enums\BabySex;
 use App\Enums\BabyStatus;
 use App\Enums\BirthOutcome;
 use App\Enums\FeedingType;
+use App\Enums\ScheduleGenerationStatus;
 use App\Models\Concerns\HasClinicalRecord;
 use Database\Factories\BabyFactory;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,6 +40,7 @@ class Baby extends Model
             'current_feeding_type' => FeedingType::class,
             'no_known_allergies' => 'boolean',
             'status' => BabyStatus::class,
+            'schedule_status' => ScheduleGenerationStatus::class,
             'death_date' => 'date',
             'death_cause' => 'encrypted',
             'caregiver_phone' => 'encrypted',
@@ -123,5 +125,10 @@ class Baby extends Model
     public function vaccinations(): MorphMany
     {
         return $this->morphMany(Vaccination::class, 'subject');
+    }
+
+    public function scheduleItems(): MorphMany
+    {
+        return $this->morphMany(ScheduleItem::class, 'subject');
     }
 }

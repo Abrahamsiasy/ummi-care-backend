@@ -28,6 +28,7 @@ use App\Services\Mothers\MotherAnonymiser;
 use App\Services\Mothers\MotherRegistrationService;
 use App\Services\Mothers\MotherService;
 use App\Services\Mothers\RiskAssessmentService;
+use App\Services\ScheduleQueries;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,6 +45,7 @@ class MotherController extends Controller
         private LaterModuleHooks $later,
         private ScopeResolver $scope,
         private MotherAnonymiser $anonymiser,
+        private ScheduleQueries $schedules,
     ) {}
 
     public function index(Request $request): View
@@ -174,6 +176,8 @@ class MotherController extends Controller
             'restrictedMeds' => $restrictedMeds,
             'switchedOff' => $this->risk->switchedOffRules(),
             'preview' => $mother->activePregnancy ? $this->later->previewSchedule($mother->activePregnancy) : [],
+            'scheduleItems' => $tab === 'schedule' ? $this->schedules->forSubject($mother) : collect(),
+            'schedulePending' => $mother->pregnancies->contains(fn ($pregnancy) => $pregnancy->schedule_status?->value === 'pending'),
             'conditionTypes' => ConditionType::query()->where('is_active', true)->orderBy('name')->get(),
             'allergyTypes' => AllergyType::query()->where('is_active', true)->orderBy('name')->get(),
             'medicationsCatalog' => MedicationCatalog::query()->where('is_active', true)->orderBy('name')->get(),

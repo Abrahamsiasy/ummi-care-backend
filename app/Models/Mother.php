@@ -205,6 +205,16 @@ class Mother extends Model
         return $this->morphMany(Vaccination::class, 'subject');
     }
 
+    public function scheduleItems(): HasMany
+    {
+        return $this->hasMany(ScheduleItem::class);
+    }
+
+    public function ownScheduleItems(): MorphMany
+    {
+        return $this->morphMany(ScheduleItem::class, 'subject');
+    }
+
     public function assignedMidwives()
     {
         return $this->belongsToMany(User::class, 'mother_midwife_assignments', 'mother_id', 'midwife_id')

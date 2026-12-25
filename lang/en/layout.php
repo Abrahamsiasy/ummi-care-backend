@@ -6,6 +6,8 @@ return [
     'staff' => 'Staff',
     'mothers' => 'Mothers',
     'babies' => 'Babies',
+    'due_and_missed' => 'Due and missed',
+    'pending_schedules' => 'Pending schedules',
     'my_profile' => 'My profile',
     'expiring_documents' => 'Expiring documents',
     'language' => 'Language',

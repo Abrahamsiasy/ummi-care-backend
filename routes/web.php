@@ -17,6 +17,7 @@ use App\Http\Controllers\MotherRecordController;
 use App\Http\Controllers\PartnerOrganizationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\ScheduleTemplateController;
 use App\Http\Controllers\StaffAssignmentController;
 use App\Http\Controllers\StaffController;
@@ -116,6 +117,14 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/babies/{baby}/vaccinations', [BabyController::class, 'storeVaccination'])->name('babies.vaccinations.store');
     Route::delete('/babies/{baby}', [BabyController::class, 'destroy'])->name('babies.destroy');
 
+    Route::get('/schedules/worklist', [ScheduleController::class, 'worklist'])->name('schedules.worklist');
+    Route::get('/schedules/pending', [ScheduleController::class, 'pending'])->name('schedules.pending');
+    Route::post('/mothers/{mother}/schedule', [ScheduleController::class, 'storeMotherItem'])->name('mothers.schedule.store');
+    Route::post('/babies/{baby}/schedule', [ScheduleController::class, 'storeBabyItem'])->name('babies.schedule.store');
+    Route::post('/schedule-items/{scheduleItem}/reschedule', [ScheduleController::class, 'reschedule'])->name('schedules.reschedule');
+    Route::post('/schedule-items/{scheduleItem}/cancel', [ScheduleController::class, 'cancel'])->name('schedules.cancel');
+    Route::post('/schedule-items/{scheduleItem}/complete', [ScheduleController::class, 'complete'])->name('schedules.complete');
+
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::post('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
     Route::post('/profile/documents', [ProfileController::class, 'uploadDocument'])->name('profile.documents.store');
@@ -177,6 +186,7 @@ Route::middleware('auth')->group(function (): void {
         Route::delete('schedules/{schedule_template}/items/{item}', [ScheduleTemplateController::class, 'destroyItem'])->name('schedules.items.destroy');
         Route::post('schedules/{schedule_template}/approve', [ScheduleTemplateController::class, 'approve'])->name('schedules.approve');
         Route::post('schedules/{schedule_template}/copy', [ScheduleTemplateController::class, 'copy'])->name('schedules.copy');
+        Route::post('schedules/{schedule_template}/apply', [ScheduleController::class, 'applyTemplate'])->name('schedules.apply');
 
         Route::get('messages', [MessageTemplateController::class, 'index'])->name('messages.index');
         Route::get('messages/create', [MessageTemplateController::class, 'create'])->name('messages.create');

@@ -8,6 +8,7 @@ use App\Enums\PregnancyEndReason;
 use App\Enums\PregnancyStatus;
 use App\Enums\RiskLevel;
 use App\Enums\RiskSource;
+use App\Enums\ScheduleGenerationStatus;
 use App\Models\Concerns\HasClinicalRecord;
 use Database\Factories\PregnancyFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -37,6 +38,7 @@ class Pregnancy extends Model
             'status' => PregnancyStatus::class,
             'ended_reason' => PregnancyEndReason::class,
             'risk_reviewed_at' => 'datetime',
+            'schedule_status' => ScheduleGenerationStatus::class,
         ];
     }
 
@@ -58,6 +60,16 @@ class Pregnancy extends Model
     public function babies(): HasMany
     {
         return $this->hasMany(Baby::class, 'mother_id', 'mother_id');
+    }
+
+    public function scheduleItems(): HasMany
+    {
+        return $this->hasMany(ScheduleItem::class);
+    }
+
+    public function scheduleTemplate(): BelongsTo
+    {
+        return $this->belongsTo(ScheduleTemplate::class, 'schedule_template_id');
     }
 
     /**

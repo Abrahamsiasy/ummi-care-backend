@@ -21,6 +21,7 @@ use App\Services\Babies\GrowthService;
 use App\Services\Babies\GrowthStandardService;
 use App\Services\Babies\IllnessService;
 use App\Services\Mothers\HealthRecordService;
+use App\Services\ScheduleQueries;
 use App\Services\Settings;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,6 +36,7 @@ class BabyController extends Controller
         private IllnessService $illnesses,
         private HealthRecordService $health,
         private DeliveryService $deliveries,
+        private ScheduleQueries $schedules,
     ) {}
 
     public function index(Request $request): View
@@ -126,6 +128,8 @@ class BabyController extends Controller
             'medicationsCatalog' => MedicationCatalog::query()->where('is_active', true)->orderBy('name')->get(),
             'complicationTypes' => ComplicationType::query()->where('is_active', true)->where('applies_to', 'baby')->orderBy('name')->get(),
             'vaccines' => Vaccine::query()->where('is_active', true)->where('applies_to', 'baby')->orderBy('name')->get(),
+            'scheduleItems' => $tab === 'schedule' ? $this->schedules->forSubject($baby) : collect(),
+            'schedulePending' => $baby->schedule_status?->value === 'pending',
             'illnessTypes' => IllnessType::query()->where('is_active', true)->orderBy('name')->get(),
             'auditRows' => $tab === 'activity'
                 ? AuditLog::query()->where('auditable_type', 'baby')->where('auditable_id', $baby->id)->latest('created_at')->paginate(20)

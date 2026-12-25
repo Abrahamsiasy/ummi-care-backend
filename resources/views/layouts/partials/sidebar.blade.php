@@ -40,6 +40,22 @@
                         </a>
                     </li>
                 @endcan
+                @can('visits.view')
+                    <li class="nav-item">
+                        <a href="{{ route('schedules.worklist') }}" class="nav-link {{ request()->routeIs('schedules.worklist') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-calendar-check"></i>
+                            <p>{{ __('schedule.worklist') }}</p>
+                        </a>
+                    </li>
+                @endcan
+                @can('schedule_templates.manage')
+                    <li class="nav-item">
+                        <a href="{{ route('schedules.pending') }}" class="nav-link {{ request()->routeIs('schedules.pending') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-hourglass"></i>
+                            <p>{{ __('schedule.pending') }}</p>
+                        </a>
+                    </li>
+                @endcan
                 @can('babies.view')
                     <li class="nav-item">
                         <a href="{{ route('babies.index') }}" class="nav-link {{ request()->routeIs('babies.*') ? 'active' : '' }}">

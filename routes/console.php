@@ -43,3 +43,15 @@ Schedule::command('assignments:end-inactive')
     ->timezone(config('app.display_timezone', 'Africa/Juba'))
     ->withoutOverlapping()
     ->onOneServer();
+
+Schedule::command('schedule:refresh-statuses')
+    ->dailyAt('00:10')
+    ->timezone(config('app.display_timezone', 'Africa/Juba'))
+    ->withoutOverlapping()
+    ->onOneServer();
+
+Schedule::command('schedule:generate-pending')
+    ->hourly()
+    ->timezone(config('app.display_timezone', 'Africa/Juba'))
+    ->withoutOverlapping()
+    ->onOneServer();

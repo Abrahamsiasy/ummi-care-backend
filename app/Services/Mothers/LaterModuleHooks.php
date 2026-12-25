@@ -2,17 +2,25 @@
 
 namespace App\Services\Mothers;
 
+use App\Enums\RiskLevel;
 use App\Models\Mother;
 use App\Models\Pregnancy;
+use App\Services\SchedulePreviewService;
+use App\Services\ScheduleService;
 
 /**
- * Stubs for modules 6 and 8. Those modules replace these no-ops.
+ * Module 6 fills schedule cancel and preview. Module 8 still owns SMS cancel.
  */
 class LaterModuleHooks
 {
+    public function __construct(
+        private ScheduleService $schedules,
+        private SchedulePreviewService $preview,
+    ) {}
+
     public function cancelOpenScheduleItems(Mother $mother, string $reason): void
     {
-        // Module 6 cancels open schedule items.
+        $this->schedules->cancelMotherItems($mother, $this->schedules->reasonFromHook($reason), true);
     }
 
     public function cancelQueuedSms(Mother $mother): void
@@ -25,7 +33,14 @@ class LaterModuleHooks
      */
     public function previewSchedule(Pregnancy $pregnancy): array
     {
-        // Module 6 returns the first visits preview.
-        return [];
+        $risk = $pregnancy->risk_level instanceof RiskLevel
+            ? $pregnancy->risk_level
+            : RiskLevel::from((string) $pregnancy->risk_level);
+
+        return $this->preview->forPregnancy(
+            $pregnancy->lmp_date?->toDateString(),
+            $pregnancy->edd_date->toDateString(),
+            $risk,
+        );
     }
 }

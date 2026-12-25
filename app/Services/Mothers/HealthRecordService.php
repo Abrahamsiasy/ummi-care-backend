@@ -30,6 +30,7 @@ use App\Models\Vaccination;
 use App\Models\Vaccine;
 use App\Notifications\SevereComplicationNotification;
 use App\Services\Access\ScopeResolver;
+use App\Services\ScheduleService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -38,6 +39,7 @@ class HealthRecordService
     public function __construct(
         private RiskAssessmentService $risk,
         private ScopeResolver $scope,
+        private ScheduleService $schedules,
     ) {}
 
     /**
@@ -318,7 +320,7 @@ class HealthRecordService
             }
         }
 
-        return Vaccination::query()->create([
+        $vaccination = Vaccination::query()->create([
             'subject_type' => $subject->getMorphClass(),
             'subject_id' => $subject->id,
             'vaccine_id' => $vaccine->id,
@@ -330,6 +332,10 @@ class HealthRecordService
             'batch_number' => $data['batch_number'] ?? null,
             'notes' => $data['notes'] ?? null,
         ]);
+
+        $this->schedules->completeForVaccination($vaccination);
+
+        return $vaccination->fresh();
     }
 
     /**

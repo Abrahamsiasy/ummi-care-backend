@@ -10,6 +10,11 @@
             @endcan
         @endif
         <form class="mt-2" method="POST" action="{{ route('settings.schedules.copy', $template) }}">@csrf<button class="btn btn-outline-secondary">{{ __('settings.copy_version') }}</button></form>
+        @if ($template->status->value === 'approved')
+            @can('applyTemplate', \App\Models\ScheduleItem::class)
+                <form class="mt-2" method="POST" action="{{ route('settings.schedules.apply', $template) }}">@csrf<button class="btn btn-outline-primary">{{ __('schedule.apply_template') }}</button></form>
+            @endcan
+        @endif
     </x-card>
     <x-card :title="'Items'" class="mb-3">
         <x-table :headers="['Seq', 'Label', 'Anchor', 'Offset', 'Window']" :empty="$template->items->isEmpty()">

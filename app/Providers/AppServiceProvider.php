@@ -36,6 +36,7 @@ use App\Models\PartnerOrganization;
 use App\Models\Pregnancy;
 use App\Models\ReferralReason;
 use App\Models\RiskFactor;
+use App\Models\ScheduleItem;
 use App\Models\ScheduleTemplate;
 use App\Models\ScheduleTemplateItem;
 use App\Models\ServiceType;
@@ -130,6 +131,7 @@ class AppServiceProvider extends ServiceProvider
             'baby' => Baby::class,
             'growth_measurement' => GrowthMeasurement::class,
             'illness' => Illness::class,
+            'schedule_item' => ScheduleItem::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {

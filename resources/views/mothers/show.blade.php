@@ -226,7 +226,25 @@
             </ul>
         @endif
 
-        @if (in_array($tab, ['schedule', 'visits', 'messages'], true))
+        @if ($tab === 'schedule')
+            @include('schedules._timeline', [
+                'items' => $scheduleItems,
+                'pendingBanner' => $schedulePending,
+            ])
+            @can('recordHealth', $mother)
+                <form method="POST" action="{{ route('mothers.schedule.store', $mother) }}" class="mt-3">
+                    @csrf
+                    <x-form.select name="event_type" :label="__('schedule.event_type')" :options="['anc_contact' => 'anc_contact', 'pnc_contact' => 'pnc_contact', 'other' => 'other']" />
+                    <x-form.input name="label" :label="__('schedule.label')" />
+                    <x-form.input name="due_date" type="date" :label="__('schedule.due_date')" />
+                    <x-form.input name="window_before_days" type="number" :label="__('schedule.window_before')" value="0" />
+                    <x-form.input name="window_after_days" type="number" :label="__('schedule.window_after')" value="7" />
+                    <button class="btn btn-primary">{{ __('schedule.add_extra') }}</button>
+                </form>
+            @endcan
+        @endif
+
+        @if (in_array($tab, ['visits', 'messages'], true))
             <p>{{ __('mothers.later_module') }}</p>
         @endif
 
