@@ -12,12 +12,13 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use Auditable, HasFactory, HasRoles, Notifiable, SoftDeletes;
+    use Auditable, HasApiTokens, HasFactory, HasRoles, Notifiable, SoftDeletes;
 
     /**
      * @var list<string>
@@ -75,6 +76,11 @@ class User extends Authenticatable
         return $this->assignments()->whereNull('end_date');
     }
 
+    public function devices(): HasMany
+    {
+        return $this->hasMany(Device::class);
+    }
+
     public function isActive(): bool
     {
         return $this->status === UserStatus::Active;
@@ -88,6 +94,11 @@ class User extends Authenticatable
     public function hasRoleName(RoleName $role): bool
     {
         return $this->hasRole($role->value);
+    }
+
+    public function guardName(): string
+    {
+        return 'web';
     }
 
     public function displayName(): string

@@ -53,6 +53,7 @@ class HealthRecordService
         $history = ObstetricHistory::query()->updateOrCreate(
             ['mother_id' => $mother->id],
             [
+                'uuid' => $data['uuid'] ?? $mother->obstetricHistory?->uuid,
                 'previous_pregnancies_count' => $data['previous_pregnancies_count'],
                 'previous_births_count' => $data['previous_births_count'],
                 'living_children_count' => $data['living_children_count'],
@@ -106,6 +107,7 @@ class HealthRecordService
         }
 
         $row = HealthCondition::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'subject_type' => $subject->getMorphClass(),
             'subject_id' => $subject->id,
             'condition_type_id' => $type->id,
@@ -136,6 +138,7 @@ class HealthRecordService
         }
 
         $row = Allergy::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'subject_type' => $subject->getMorphClass(),
             'subject_id' => $subject->id,
             'allergy_type_id' => $type->id,
@@ -192,6 +195,7 @@ class HealthRecordService
             : null;
 
         return Medication::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'subject_type' => $subject->getMorphClass(),
             'subject_id' => $subject->id,
             'medication_catalog_id' => $catalog?->id,
@@ -254,6 +258,7 @@ class HealthRecordService
         }
 
         $row = Complication::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'subject_type' => $subject->getMorphClass(),
             'subject_id' => $subject->id,
             'pregnancy_id' => $data['pregnancy_id'] ?? ($subject instanceof Mother ? $subject->activePregnancy?->id : null),
@@ -321,6 +326,7 @@ class HealthRecordService
         }
 
         $vaccination = Vaccination::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'subject_type' => $subject->getMorphClass(),
             'subject_id' => $subject->id,
             'vaccine_id' => $vaccine->id,
@@ -336,6 +342,107 @@ class HealthRecordService
         $this->schedules->completeForVaccination($vaccination);
 
         return $vaccination->fresh();
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function updateCondition(HealthCondition $condition, array $data): HealthCondition
+    {
+        $subject = $condition->subject;
+        if ($subject) {
+            $this->assertSubjectWritable($subject, true);
+        }
+
+        $condition->update([
+            'other_name' => array_key_exists('other_name', $data) ? $data['other_name'] : $condition->other_name,
+            'status' => $data['status'] ?? $condition->status,
+            'diagnosed_date' => array_key_exists('diagnosed_date', $data) ? $data['diagnosed_date'] : $condition->diagnosed_date,
+            'source' => $data['source'] ?? $condition->source,
+            'on_treatment' => array_key_exists('on_treatment', $data) ? $data['on_treatment'] : $condition->on_treatment,
+            'details' => array_key_exists('details', $data) ? $data['details'] : $condition->details,
+            'resolved_date' => array_key_exists('resolved_date', $data) ? $data['resolved_date'] : $condition->resolved_date,
+        ]);
+
+        if ($subject) {
+            $this->reassessIfMother($subject);
+        }
+
+        return $condition->fresh();
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function updateAllergy(Allergy $allergy, array $data): Allergy
+    {
+        $subject = $allergy->subject;
+        if ($subject) {
+            $this->assertSubjectWritable($subject);
+        }
+
+        $allergy->update([
+            'other_name' => array_key_exists('other_name', $data) ? $data['other_name'] : $allergy->other_name,
+            'reaction' => array_key_exists('reaction', $data) ? $data['reaction'] : $allergy->reaction,
+            'severity' => $data['severity'] ?? $allergy->severity,
+            'noted_date' => array_key_exists('noted_date', $data) ? $data['noted_date'] : $allergy->noted_date,
+            'is_active' => array_key_exists('is_active', $data) ? (bool) $data['is_active'] : $allergy->is_active,
+        ]);
+
+        return $allergy->fresh();
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function updateMedication(Medication $medication, array $data): Medication
+    {
+        $subject = $medication->subject;
+        if ($subject) {
+            $this->assertSubjectWritable($subject);
+        }
+
+        $medication->update([
+            'name_free_text' => array_key_exists('name_free_text', $data) ? $data['name_free_text'] : $medication->name_free_text,
+            'reason' => array_key_exists('reason', $data) ? $data['reason'] : $medication->reason,
+            'dose_amount' => array_key_exists('dose_amount', $data) ? $data['dose_amount'] : $medication->dose_amount,
+            'dose_unit' => array_key_exists('dose_unit', $data) ? $data['dose_unit'] : $medication->dose_unit,
+            'dose_text' => array_key_exists('dose_text', $data) ? $data['dose_text'] : $medication->dose_text,
+            'frequency' => $data['frequency'] ?? $medication->frequency,
+            'route' => $data['route'] ?? $medication->route,
+            'start_date' => $data['start_date'] ?? $medication->start_date,
+            'end_date' => array_key_exists('end_date', $data) ? $data['end_date'] : $medication->end_date,
+            'status' => $data['status'] ?? $medication->status,
+            'prescriber_type' => $data['prescriber_type'] ?? $medication->prescriber_type,
+            'prescriber_name' => array_key_exists('prescriber_name', $data) ? $data['prescriber_name'] : $medication->prescriber_name,
+            'notes' => array_key_exists('notes', $data) ? $data['notes'] : $medication->notes,
+            'stopped_reason' => array_key_exists('stopped_reason', $data) ? $data['stopped_reason'] : $medication->stopped_reason,
+        ]);
+
+        return $medication->fresh();
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function updateComplication(Complication $complication, array $data): Complication
+    {
+        $subject = $complication->subject;
+        if ($subject) {
+            $this->assertSubjectWritable($subject);
+        }
+
+        $complication->update([
+            'other_name' => array_key_exists('other_name', $data) ? $data['other_name'] : $complication->other_name,
+            'detected_date' => $data['detected_date'] ?? $complication->detected_date,
+            'severity' => $data['severity'] ?? $complication->severity,
+            'action_taken' => array_key_exists('action_taken', $data) ? $data['action_taken'] : $complication->action_taken,
+            'status' => $data['status'] ?? $complication->status,
+            'resolved_date' => array_key_exists('resolved_date', $data) ? $data['resolved_date'] : $complication->resolved_date,
+            'outcome' => array_key_exists('outcome', $data) ? $data['outcome'] : $complication->outcome,
+        ]);
+
+        return $complication->fresh();
     }
 
     /**

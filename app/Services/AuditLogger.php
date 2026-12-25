@@ -47,6 +47,10 @@ class AuditLogger
             return AuditChannel::Cli;
         }
 
+        if (Request::is('api/*')) {
+            return AuditChannel::Api;
+        }
+
         return AuditChannel::Web;
     }
 }

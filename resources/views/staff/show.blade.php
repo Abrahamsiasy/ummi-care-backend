@@ -12,6 +12,9 @@
             <li class="nav-item"><a class="nav-link {{ $tab === 'profile' ? 'active' : '' }}" href="{{ route('staff.show', [$staff, 'tab' => 'profile']) }}">{{ __('staff.profile') }}</a></li>
             <li class="nav-item"><a class="nav-link {{ $tab === 'documents' ? 'active' : '' }}" href="{{ route('staff.show', [$staff, 'tab' => 'documents']) }}">{{ __('staff.documents') }}</a></li>
             <li class="nav-item"><a class="nav-link {{ $tab === 'assignments' ? 'active' : '' }}" href="{{ route('staff.show', [$staff, 'tab' => 'assignments']) }}">{{ __('staff.assignments') }}</a></li>
+            @can('users.manage')
+                <li class="nav-item"><a class="nav-link {{ $tab === 'devices' ? 'active' : '' }}" href="{{ route('staff.show', [$staff, 'tab' => 'devices']) }}">{{ __('staff.devices') }}</a></li>
+            @endcan
             @can('audit.view')
                 <li class="nav-item"><a class="nav-link {{ $tab === 'activity' ? 'active' : '' }}" href="{{ route('staff.show', [$staff, 'tab' => 'activity']) }}">{{ __('staff.activity') }}</a></li>
             @endcan
@@ -137,6 +140,32 @@
                                     <form method="POST" action="{{ route('staff.assignments.end', $assignment) }}">@csrf<button class="btn btn-sm btn-outline-danger">{{ __('staff.end') }}</button></form>
                                 @endcan
                             @endif
+                        </td>
+                    </tr>
+                @endforeach
+            </x-table>
+        @endif
+
+        @if ($tab === 'devices')
+            <x-table :headers="[__('api.device_name'), __('api.platform'), __('api.app_version'), __('api.last_seen'), __('api.last_pull'), __('api.last_push'), __('api.revoked'), '']" :empty="$staff->devices->isEmpty()">
+                @foreach ($staff->devices as $device)
+                    <tr>
+                        <td>{{ $device->name }}</td>
+                        <td>{{ $device->platform }}</td>
+                        <td>{{ $device->app_version }}</td>
+                        <td>{{ $device->last_seen_at }}</td>
+                        <td>{{ $device->last_pull_at ?? '—' }}</td>
+                        <td>{{ $device->last_push_at ?? '—' }}</td>
+                        <td>{{ $device->revoked_at ?? '—' }}</td>
+                        <td>
+                            @can('revoke', $device)
+                                @if (! $device->revoked_at)
+                                    <form method="POST" action="{{ route('staff.devices.revoke', $device) }}">
+                                        @csrf
+                                        <button class="btn btn-outline-danger btn-sm">{{ __('api.revoke') }}</button>
+                                    </form>
+                                @endif
+                            @endcan
                         </td>
                     </tr>
                 @endforeach

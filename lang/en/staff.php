@@ -7,6 +7,7 @@ return [
     'documents' => 'Documents',
     'assignments' => 'Assignments',
     'activity' => 'Activity',
+    'devices' => 'Devices',
     'my_profile' => 'My profile',
     'expiring' => 'Expiring documents',
     'saved' => 'Saved.',

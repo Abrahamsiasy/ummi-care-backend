@@ -72,6 +72,7 @@ class ConsentService
         $text = $this->currentText($type, $language);
 
         $consent = Consent::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'mother_id' => $mother->id,
             'consent_type' => $type,
             'consent_text_id' => $text->id,
@@ -101,6 +102,7 @@ class ConsentService
         $textId = $current?->consent_text_id ?? $this->currentText($type, $mother->preferred_language_code)->id;
 
         $consent = Consent::query()->create([
+            'uuid' => null,
             'mother_id' => $mother->id,
             'consent_type' => $type,
             'consent_text_id' => $textId,

@@ -231,6 +231,7 @@ class ScheduleService
         $pregnancy = $subject instanceof Mother ? $subject->activePregnancy : $subject->delivery?->pregnancy;
 
         return ScheduleItem::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'subject_type' => $subject instanceof Baby ? 'baby' : 'mother',
             'subject_id' => $subject->id,
             'mother_id' => $mother->id,

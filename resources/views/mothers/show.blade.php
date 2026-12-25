@@ -57,6 +57,14 @@
             <p>{{ __('mothers.area') }}: {{ $mother->area?->name }}</p>
             @can('update', $mother)
                 <a class="btn btn-outline-primary" href="{{ route('mothers.edit', $mother) }}">{{ __('mothers.profile') }}</a>
+                <hr>
+                <p>{{ __('api.pin_status') }}: {{ $mother->account?->status?->value ?? '—' }}</p>
+                <form method="POST" action="{{ route('mothers.pin', $mother) }}">
+                    @csrf
+                    <x-form.input name="pin" type="password" :label="__('api.pin')" required />
+                    <x-form.input name="pin_confirmation" type="password" :label="__('api.pin_confirm')" required />
+                    <button class="btn btn-outline-primary">{{ __('api.set_pin') }}</button>
+                </form>
             @endcan
         @endif
 

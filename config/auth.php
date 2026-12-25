@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\MotherAccount;
 use App\Models\User;
 
 return [
@@ -42,6 +43,14 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'sanctum' => [
+            'driver' => 'sanctum',
+            'provider' => 'users',
+        ],
+        'mother' => [
+            'driver' => 'sanctum',
+            'provider' => 'mother_accounts',
+        ],
     ],
 
     /*
@@ -65,6 +74,10 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+        'mother_accounts' => [
+            'driver' => 'eloquent',
+            'model' => MotherAccount::class,
         ],
 
         // 'users' => [

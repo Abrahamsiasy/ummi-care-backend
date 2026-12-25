@@ -22,4 +22,5 @@ return [
     'messages' => 'Messages',
     'reports' => 'Reports',
     'audit' => 'Audit log',
+    'sync_conflicts' => 'Sync conflicts',
 ];

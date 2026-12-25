@@ -159,7 +159,7 @@ class MotherController extends Controller
         }
 
         $mother->load([
-            'facility', 'area', 'primaryMidwife', 'consents', 'obstetricHistory',
+            'facility', 'area', 'primaryMidwife', 'account', 'consents', 'obstetricHistory',
             'pregnancies.riskFactors.factor', 'pregnancies.delivery.babies', 'activePregnancy.riskFactors.factor',
             'deliveries.babies', 'babies',
             'activeMidwifeAssignments.midwife', 'midwifeAssignments.midwife',

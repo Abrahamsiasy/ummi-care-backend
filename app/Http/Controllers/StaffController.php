@@ -117,7 +117,7 @@ class StaffController extends Controller
             $this->authorize('audit.view');
         }
 
-        $staff->load(['roles', 'staffProfile.cadre', 'staffProfile.documents.type', 'assignments.facility', 'assignments.area']);
+        $staff->load(['roles', 'staffProfile.cadre', 'staffProfile.documents.type', 'assignments.facility', 'assignments.area', 'devices']);
 
         return view('staff.show', [
             'staff' => $staff,

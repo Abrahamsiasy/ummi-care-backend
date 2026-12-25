@@ -136,6 +136,11 @@ class Mother extends Model
         return $this->belongsTo(Language::class, 'preferred_language_code', 'code');
     }
 
+    public function account(): HasOne
+    {
+        return $this->hasOne(MotherAccount::class);
+    }
+
     public function consents(): HasMany
     {
         return $this->hasMany(Consent::class);

@@ -38,6 +38,7 @@ class PregnancyService
         $earlier = $mother->pregnancies()->count();
 
         $pregnancy = Pregnancy::query()->create([
+            'uuid' => $data['uuid'] ?? null,
             'mother_id' => $mother->id,
             'pregnancy_number' => $historyCount + $earlier + 1,
             'lmp_date' => $payload['lmp_date'],

@@ -106,6 +106,14 @@
                         </a>
                     </li>
                 @endif
+                @can('sync_conflicts.resolve')
+                    <li class="nav-item">
+                        <a href="{{ route('sync-conflicts.index') }}" class="nav-link {{ request()->routeIs('sync-conflicts.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-arrow-left-right"></i>
+                            <p>{{ __('layout.sync_conflicts') }}</p>
+                        </a>
+                    </li>
+                @endcan
                 @can('audit.view')
                     <li class="nav-item">
                         <a href="{{ route('audit.index') }}" class="nav-link {{ request()->routeIs('audit.*') ? 'active' : '' }}">

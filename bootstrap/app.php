@@ -10,6 +10,8 @@ use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
         web: __DIR__.'/../routes/web.php',
+        api: __DIR__.'/../routes/api.php',
+        apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
@@ -23,10 +25,13 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (DomainException $e, $request) {
-            if ($request->expectsJson()) {
-                $payload = ['message' => $e->getMessage()];
+            if ($request->expectsJson() || $request->is('api/*')) {
+                $payload = ['message' => $e->getMessage(), 'errors' => []];
                 if ($e instanceof DuplicateMotherFound) {
                     $payload['candidates'] = $e->candidates;
+                }
+                if ($e->getMessage() === __('api.device_revoked')) {
+                    $payload['code'] = 'device_revoked';
                 }
 
                 return response()->json($payload, $e->status);

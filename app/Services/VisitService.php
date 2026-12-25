@@ -384,6 +384,7 @@ class VisitService
             'performed_by_name' => $payload['performed_by_name'] ?? null,
             'recorded_by' => $creating ? $by->id : $visit->recorded_by,
             'client_recorded_at' => $payload['client_recorded_at'] ?? null,
+            'device_id' => $payload['device_id'] ?? $visit->device_id,
             'gestation_weeks' => $this->gestationWeeks($type, $pregnancy, $visitDate->toDateString()),
             'days_since_delivery' => $this->daysSinceDelivery($type, $pregnancy, $visitDate->toDateString()),
             'baby_age_days' => $baby ? (int) $baby->birth_date->diffInDays($visitDate->toDateString()) : null,

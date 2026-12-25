@@ -19,6 +19,7 @@ use App\Models\Consent;
 use App\Models\ConsentText;
 use App\Models\DangerSign;
 use App\Models\Delivery;
+use App\Models\Device;
 use App\Models\Facility;
 use App\Models\FacilityType;
 use App\Models\FollowupAttempt;
@@ -36,6 +37,7 @@ use App\Models\MessageTemplate;
 use App\Models\MissedVisitFollowup;
 use App\Models\MissedVisitReason;
 use App\Models\Mother;
+use App\Models\MotherAccount;
 use App\Models\MotherMidwifeAssignment;
 use App\Models\MotherRiskFactor;
 use App\Models\MotherTransfer;
@@ -59,6 +61,8 @@ use App\Models\StaffCadre;
 use App\Models\StaffDocument;
 use App\Models\StaffDocumentType;
 use App\Models\StaffProfile;
+use App\Models\SyncConflict;
+use App\Models\SyncMutation;
 use App\Models\SystemSetting;
 use App\Models\User;
 use App\Models\Vaccination;
@@ -68,17 +72,22 @@ use App\Models\VisitDangerSign;
 use App\Models\WeeklyTip;
 use App\Notifications\Channels\SmsChannel;
 use App\Policies\AuditLogPolicy;
+use App\Policies\DevicePolicy;
 use App\Policies\LookupPolicy;
 use App\Policies\ReportExportPolicy;
 use App\Policies\RolePolicy;
+use App\Policies\SyncConflictPolicy;
 use App\Services\LookupService;
 use App\Services\Settings;
 use App\Sms\Gateways\FakeSmsGateway;
 use App\Support\LookupRegistry;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Spatie\Permission\Models\Role;
@@ -113,6 +122,22 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Role::class, RolePolicy::class);
         Gate::policy(ReportExport::class, ReportExportPolicy::class);
         Gate::policy(AuditLog::class, AuditLogPolicy::class);
+        Gate::policy(Device::class, DevicePolicy::class);
+        Gate::policy(SyncConflict::class, SyncConflictPolicy::class);
+
+        Gate::define('viewApiDocs', fn () => app()->environment(['local', 'staging']));
+
+        RateLimiter::for('api-login', function (Request $request) {
+            $login = (string) ($request->input('login') ?: $request->input('phone') ?: 'unknown');
+
+            return Limit::perMinute(5)->by(strtolower($login).'|'.$request->ip());
+        });
+
+        RateLimiter::for('api', function (Request $request) {
+            $token = $request->user()?->currentAccessToken()?->id;
+
+            return Limit::perMinute(120)->by($token ?: $request->ip());
+        });
 
         foreach (LookupRegistry::all() as $model) {
             Gate::policy($model, LookupPolicy::class);
@@ -181,6 +206,10 @@ class AppServiceProvider extends ServiceProvider
             'sms_delivery_receipt' => SmsDeliveryReceipt::class,
             'sms_inbound_message' => SmsInboundMessage::class,
             'report_export' => ReportExport::class,
+            'device' => Device::class,
+            'sync_mutation' => SyncMutation::class,
+            'sync_conflict' => SyncConflict::class,
+            'mother_account' => MotherAccount::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {

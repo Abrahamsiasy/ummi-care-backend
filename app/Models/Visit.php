@@ -84,6 +84,11 @@ class Visit extends Model
         return $this->belongsTo(User::class, 'performed_by_user_id');
     }
 
+    public function device(): BelongsTo
+    {
+        return $this->belongsTo(Device::class);
+    }
+
     public function recorder(): BelongsTo
     {
         return $this->belongsTo(User::class, 'recorded_by');
