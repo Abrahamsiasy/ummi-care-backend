@@ -8,6 +8,7 @@ use App\Exceptions\DomainException;
 use App\Models\StaffProfile;
 use App\Models\User;
 use App\Services\Access\ScopeResolver;
+use App\Services\Mothers\MotherAssignmentService;
 use App\Support\Phone;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
@@ -22,6 +23,7 @@ class StaffService
     public function __construct(
         private StaffAssignmentService $assignments,
         private ScopeResolver $scope,
+        private MotherAssignmentService $motherAssignments,
     ) {}
 
     /**
@@ -141,11 +143,17 @@ class StaffService
         $this->scope->forget($user);
     }
 
-    public function deactivate(User $user, User $actor, string $reason): void
+    public function deactivate(User $user, User $actor, string $reason, ?User $replacement = null): void
     {
         if ($user->id === $actor->id) {
             throw new DomainException(__('staff.cannot_deactivate_self'));
         }
+
+        if ($replacement) {
+            $this->motherAssignments->reassignPrimaryMothers($user, $replacement, $actor);
+        }
+
+        $this->motherAssignments->assertCanDeactivate($user);
 
         $user->update([
             'status' => UserStatus::Inactive,

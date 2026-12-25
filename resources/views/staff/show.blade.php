@@ -45,6 +45,7 @@
                 <form class="mt-3" method="POST" action="{{ route('staff.deactivate', $staff) }}">
                     @csrf
                     <x-form.input name="reason" :label="__('staff.deactivation_reason')" required />
+                    <x-form.select name="replacement_midwife_id" :label="__('mothers.make_primary_for_all')" :options="\App\Models\User::role('midwife')->where('id', '!=', $staff->id)->pluck('name', 'id')" :placeholder="__('staff.none')" />
                     <button class="btn btn-danger">{{ __('staff.deactivate') }}</button>
                 </form>
             @endcan

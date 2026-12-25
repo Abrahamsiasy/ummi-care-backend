@@ -1,6 +1,7 @@
 <?php
 
 use App\Exceptions\DomainException;
+use App\Exceptions\DuplicateMotherFound;
 use App\Http\Middleware\EnsurePasswordChanged;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -20,7 +21,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->render(function (DomainException $e, $request) {
             if ($request->expectsJson()) {
-                return response()->json(['message' => $e->getMessage()], $e->status);
+                $payload = ['message' => $e->getMessage()];
+                if ($e instanceof DuplicateMotherFound) {
+                    $payload['candidates'] = $e->candidates;
+                }
+
+                return response()->json($payload, $e->status);
             }
 
             if ($e->status === 403) {

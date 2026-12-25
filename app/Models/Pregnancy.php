@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\EddMethod;
+use App\Enums\PlannedDeliveryPlace;
+use App\Enums\PregnancyEndReason;
+use App\Enums\PregnancyStatus;
+use App\Enums\RiskLevel;
+use App\Enums\RiskSource;
+use App\Models\Concerns\HasClinicalRecord;
+use Database\Factories\PregnancyFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Pregnancy extends Model
+{
+    /** @use HasFactory<PregnancyFactory> */
+    use HasClinicalRecord, HasFactory;
+
+    protected $guarded = [];
+
+    protected function casts(): array
+    {
+        return [
+            'lmp_date' => 'date',
+            'edd_date' => 'date',
+            'outcome_date' => 'date',
+            'lmp_certain' => 'boolean',
+            'edd_method' => EddMethod::class,
+            'planned_delivery_place' => PlannedDeliveryPlace::class,
+            'risk_level' => RiskLevel::class,
+            'risk_source' => RiskSource::class,
+            'status' => PregnancyStatus::class,
+            'ended_reason' => PregnancyEndReason::class,
+            'risk_reviewed_at' => 'datetime',
+        ];
+    }
+
+    public function mother(): BelongsTo
+    {
+        return $this->belongsTo(Mother::class);
+    }
+
+    public function riskFactors(): HasMany
+    {
+        return $this->hasMany(MotherRiskFactor::class);
+    }
+
+    /**
+     * @return array{weeks: int, days: int, label: string}
+     */
+    public function gestationalAgeToday(): array
+    {
+        $start = $this->edd_date->copy()->subDays(280);
+        $days = $start->diffInDays(now()->startOfDay(), false);
+        $days = max(0, (int) $days);
+        $weeks = intdiv($days, 7);
+        $remain = $days % 7;
+
+        return [
+            'weeks' => $weeks,
+            'days' => $remain,
+            'label' => $weeks.' weeks '.$remain.' days',
+        ];
+    }
+}

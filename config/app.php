@@ -69,6 +69,8 @@ return [
 
     'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Africa/Juba'),
 
+    'blind_index_key' => env('APP_BLIND_INDEX_KEY'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

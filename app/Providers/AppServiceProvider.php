@@ -3,22 +3,33 @@
 namespace App\Providers;
 
 use App\Enums\RoleName;
+use App\Models\Allergy;
 use App\Models\AllergyType;
 use App\Models\Area;
+use App\Models\Complication;
 use App\Models\ComplicationType;
 use App\Models\ConditionType;
+use App\Models\Consent;
 use App\Models\ConsentText;
 use App\Models\DangerSign;
 use App\Models\Facility;
 use App\Models\FacilityType;
+use App\Models\HealthCondition;
 use App\Models\IllnessType;
 use App\Models\LabTestType;
 use App\Models\Language;
 use App\Models\Lookup;
+use App\Models\Medication;
 use App\Models\MedicationCatalog;
 use App\Models\MessageTemplate;
 use App\Models\MissedVisitReason;
+use App\Models\Mother;
+use App\Models\MotherMidwifeAssignment;
+use App\Models\MotherRiskFactor;
+use App\Models\MotherTransfer;
+use App\Models\ObstetricHistory;
 use App\Models\PartnerOrganization;
+use App\Models\Pregnancy;
 use App\Models\ReferralReason;
 use App\Models\RiskFactor;
 use App\Models\ScheduleTemplate;
@@ -31,6 +42,7 @@ use App\Models\StaffDocumentType;
 use App\Models\StaffProfile;
 use App\Models\SystemSetting;
 use App\Models\User;
+use App\Models\Vaccination;
 use App\Models\Vaccine;
 use App\Models\WeeklyTip;
 use App\Policies\LookupPolicy;
@@ -98,6 +110,18 @@ class AppServiceProvider extends ServiceProvider
             'staff_document' => StaffDocument::class,
             'staff_assignment' => StaffAssignment::class,
             'role' => Role::class,
+            'mother' => Mother::class,
+            'consent' => Consent::class,
+            'obstetric_history' => ObstetricHistory::class,
+            'pregnancy' => Pregnancy::class,
+            'health_condition' => HealthCondition::class,
+            'allergy' => Allergy::class,
+            'medication' => Medication::class,
+            'complication' => Complication::class,
+            'vaccination' => Vaccination::class,
+            'mother_risk_factor' => MotherRiskFactor::class,
+            'mother_midwife_assignment' => MotherMidwifeAssignment::class,
+            'mother_transfer' => MotherTransfer::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {

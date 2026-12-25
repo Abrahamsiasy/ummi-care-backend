@@ -32,6 +32,14 @@
                         <p>{{ __('layout.dashboard') }}</p>
                     </a>
                 </li>
+                @can('mothers.view')
+                    <li class="nav-item">
+                        <a href="{{ route('mothers.index') }}" class="nav-link {{ request()->routeIs('mothers.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-heart-pulse"></i>
+                            <p>{{ auth()->user()?->hasRoleName(\App\Enums\RoleName::Midwife) ? __('mothers.my_mothers') : __('mothers.mothers') }}</p>
+                        </a>
+                    </li>
+                @endcan
                 @can('users.view')
                     <li class="nav-item">
                         <a href="{{ route('staff.index') }}" class="nav-link {{ request()->routeIs('staff.index') || request()->routeIs('staff.show') || request()->routeIs('staff.create') || request()->routeIs('staff.edit') ? 'active' : '' }}">

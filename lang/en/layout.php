@@ -4,6 +4,7 @@ return [
     'dashboard' => 'Dashboard',
     'settings' => 'Settings',
     'staff' => 'Staff',
+    'mothers' => 'Mothers',
     'my_profile' => 'My profile',
     'expiring_documents' => 'Expiring documents',
     'language' => 'Language',

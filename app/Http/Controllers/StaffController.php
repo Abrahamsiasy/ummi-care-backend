@@ -156,7 +156,10 @@ class StaffController extends Controller
     {
         $this->authorize('deactivate', $staff);
         $request->validate(['reason' => ['required', 'string', 'max:255']]);
-        $this->staff->deactivate($staff, $request->user(), $request->string('reason')->toString());
+        $replacement = $request->filled('replacement_midwife_id')
+            ? User::query()->find($request->integer('replacement_midwife_id'))
+            : null;
+        $this->staff->deactivate($staff, $request->user(), $request->string('reason')->toString(), $replacement);
 
         return back()->with('success', __('staff.deactivated'));
     }
