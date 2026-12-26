@@ -52,7 +52,7 @@ class ContactInboxService
     {
         $reply = $message->replies()->create([
             'user_id' => $user->id,
-            'body' => $body,
+            'body' => app(HtmlContent::class)->sanitize($body),
             'status' => 'pending',
         ]);
 
@@ -95,7 +95,7 @@ class ContactInboxService
             'to_email' => $data['to_email'],
             'to_name' => $data['to_name'] ?? null,
             'subject' => $data['subject'],
-            'body' => $data['body'],
+            'body' => app(HtmlContent::class)->sanitize($data['body']),
             'status' => 'pending',
         ]);
 

@@ -1,6 +1,6 @@
 @php
     $faq = [];
-    for ($i = 1; $i <= 12; $i++) {
+    for ($i = 1; $i <= 15; $i++) {
         $faq[] = [
             '@type' => 'Question',
             'name' => __('landing.faq_'.$i.'_q'),

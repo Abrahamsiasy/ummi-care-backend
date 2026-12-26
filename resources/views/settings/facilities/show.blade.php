@@ -6,6 +6,9 @@
         <p>Type: {{ $facility->type?->name }}</p>
         <p>Area: {{ $facility->area?->name }}</p>
         <p>Partner: {{ $facility->partner?->name ?? '—' }}</p>
+        @can('organisations.manage')
+            <p>{{ __('settings.organisations') }}: {{ $facility->organisation?->name ?? '—' }}</p>
+        @endcan
         <p>Services: {{ $facility->services->pluck('name')->join(', ') ?: '—' }}</p>
         <p>{{ __('settings.map_pin') }}:
             @if ($facility->latitude && $facility->longitude)

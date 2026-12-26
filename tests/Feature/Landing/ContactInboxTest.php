@@ -193,6 +193,57 @@ class ContactInboxTest extends TestCase
             ->assertSee('partner@example.org');
     }
 
+    public function test_admin_compose_and_reply_store_rich_text(): void
+    {
+        Mail::fake();
+        $admin = User::factory()->role(RoleName::Admin)->create();
+        $message = ContactMessage::factory()->create([
+            'email' => 'amina@example.org',
+            'name' => 'Amina Partner',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('contact-messages.create'))
+            ->assertOk()
+            ->assertSee('data-richtext', false);
+
+        $this->actingAs($admin)
+            ->post(route('contact-messages.send'), [
+                'to_email' => 'partner@example.org',
+                'subject' => 'Pilot follow-up',
+                'body' => '<p>Thank you for <strong>writing</strong>.</p><script>alert(1)</script>',
+            ])
+            ->assertRedirect()
+            ->assertSessionHas('success', __('landing.admin_compose_sent'));
+
+        $sent = MailboxMessage::query()->first();
+        $this->assertNotNull($sent);
+        $this->assertStringContainsString('<strong>writing</strong>', $sent->body);
+        $this->assertStringNotContainsString('<script>', $sent->body);
+
+        $this->actingAs($admin)
+            ->get(route('contact-messages.sent.show', $sent))
+            ->assertOk()
+            ->assertSee('<strong>writing</strong>', false);
+
+        $this->actingAs($admin)
+            ->get(route('contact-messages.compose', $message))
+            ->assertOk()
+            ->assertSee('data-richtext', false);
+
+        $this->actingAs($admin)
+            ->post(route('contact-messages.reply', $message), [
+                'body' => '<p>We will write back with <em>pilot details</em>.</p>',
+            ])
+            ->assertRedirect(route('contact-messages.show', $message));
+
+        $this->assertDatabaseHas('contact_message_replies', [
+            'contact_message_id' => $message->id,
+            'status' => 'sent',
+        ]);
+        $this->assertStringContainsString('<em>pilot details</em>', $message->replies()->first()?->body ?? '');
+    }
+
     public function test_admin_compose_is_blocked_when_mail_is_not_configured(): void
     {
         Mail::fake();
@@ -243,6 +294,8 @@ class ContactInboxTest extends TestCase
         return [
             'name' => 'Amina Partner',
             'organisation' => 'Sample NGO',
+            'organisation_type' => 'ngo',
+            'interested_in' => 'pilot',
             'email' => 'amina@example.org',
             'message' => 'We would like to talk about the pilot.',
         ];

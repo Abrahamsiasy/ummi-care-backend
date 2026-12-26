@@ -21,6 +21,10 @@ class LandingPageTest extends TestCase
             ->assertSee(__('landing.staff_login'))
             ->assertSee(route('login'), false)
             ->assertSee(__('landing.faq_1_q'))
+            ->assertSee(__('landing.who_pays_title'))
+            ->assertSee(__('landing.plans_title'))
+            ->assertSee(__('landing.plans_contact'))
+            ->assertSee(__('landing.faq_13_q'))
             ->assertSee(__('landing.footer_credits'))
             ->assertSee(__('landing.terms_title'))
             ->assertSee(route('landing.terms'), false)
@@ -70,6 +74,8 @@ class LandingPageTest extends TestCase
             ->post(route('landing.contact'), [
                 'name' => 'Amina Partner',
                 'organisation' => 'Sample NGO',
+                'organisation_type' => 'ngo',
+                'interested_in' => 'pilot',
                 'email' => 'amina@example.org',
                 'message' => 'We would like to talk about the pilot.',
             ])
@@ -88,7 +94,7 @@ class LandingPageTest extends TestCase
         $this->from(route('landing'))
             ->post(route('landing.contact'), [])
             ->assertRedirect(route('landing'))
-            ->assertSessionHasErrors(['name', 'organisation', 'email', 'message']);
+            ->assertSessionHasErrors(['name', 'organisation', 'organisation_type', 'interested_in', 'email', 'message']);
 
         $this->assertSame(0, ContactMessage::query()->count());
     }
@@ -98,6 +104,8 @@ class LandingPageTest extends TestCase
         $payload = [
             'name' => 'Rate Limit',
             'organisation' => 'Sample Clinic',
+            'organisation_type' => 'private_clinic',
+            'interested_in' => 'subscription',
             'email' => 'clinic@example.org',
             'message' => 'Please contact us.',
         ];
@@ -115,6 +123,8 @@ class LandingPageTest extends TestCase
         $this->post(route('landing.contact'), [
             'name' => 'Bot',
             'organisation' => 'Spam',
+            'organisation_type' => 'other',
+            'interested_in' => 'pilot',
             'email' => 'bot@example.org',
             'message' => 'Buy now',
             'website' => 'https://spam.example',

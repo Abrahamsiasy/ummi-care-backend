@@ -46,6 +46,11 @@ class Facility extends Model
         return $this->belongsTo(PartnerOrganization::class, 'partner_organization_id');
     }
 
+    public function organisation(): BelongsTo
+    {
+        return $this->belongsTo(Organisation::class);
+    }
+
     public function services(): BelongsToMany
     {
         return $this->belongsToMany(ServiceType::class, 'facility_services')

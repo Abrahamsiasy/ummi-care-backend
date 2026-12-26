@@ -7,6 +7,7 @@ use App\Http\Requests\StoreFacilityRequest;
 use App\Models\Area;
 use App\Models\Facility;
 use App\Models\FacilityType;
+use App\Models\Organisation;
 use App\Models\PartnerOrganization;
 use App\Models\ServiceType;
 use App\Services\CsvImportService;
@@ -69,7 +70,7 @@ class FacilityController extends Controller
     {
         $this->authorize('view', $facility);
 
-        return view('settings.facilities.show', ['facility' => $facility->load(['type', 'area', 'partner', 'services'])]);
+        return view('settings.facilities.show', ['facility' => $facility->load(['type', 'area', 'partner', 'organisation', 'services'])]);
     }
 
     public function edit(Facility $facility): View
@@ -130,6 +131,7 @@ class FacilityController extends Controller
             'types' => FacilityType::query()->active()->orderBy('name')->get(),
             'areas' => Area::query()->where('is_active', true)->orderBy('name')->get(),
             'partners' => PartnerOrganization::query()->orderBy('name')->get(),
+            'organisations' => Organisation::query()->orderBy('name')->get(),
             'services' => ServiceType::query()->active()->orderBy('name')->get(),
         ]);
     }

@@ -56,6 +56,24 @@
                             <input class="form-control @error('organisation') is-invalid @enderror" id="organisation" name="organisation" value="{{ old('organisation') }}" required maxlength="150">
                         </div>
                         <div class="mb-3">
+                            <label class="form-label" for="organisation_type">{{ __('landing.contact_organisation_type') }}</label>
+                            <select class="form-select @error('organisation_type') is-invalid @enderror" id="organisation_type" name="organisation_type" required>
+                                <option value="">{{ __('landing.contact_choose') }}</option>
+                                @foreach (\App\Enums\OrganisationType::cases() as $type)
+                                    <option value="{{ $type->value }}" @selected(old('organisation_type') === $type->value)>{{ __('landing.organisation_type_'.$type->value) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="interested_in">{{ __('landing.contact_interested_in') }}</label>
+                            <select class="form-select @error('interested_in') is-invalid @enderror" id="interested_in" name="interested_in" required>
+                                <option value="">{{ __('landing.contact_choose') }}</option>
+                                @foreach (\App\Enums\ContactInterest::cases() as $interest)
+                                    <option value="{{ $interest->value }}" @selected(old('interested_in') === $interest->value)>{{ __('landing.interested_in_'.$interest->value) }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="mb-3">
                             <label class="form-label" for="email">{{ __('landing.contact_email') }}</label>
                             <input class="form-control @error('email') is-invalid @enderror" id="email" name="email" type="email" value="{{ old('email') }}" required maxlength="150">
                         </div>

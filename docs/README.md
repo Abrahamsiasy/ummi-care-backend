@@ -42,7 +42,7 @@ Ummi Care is a system that helps pregnant mothers and newborns in South Sudan ge
 - Supervisors, admins and partners use a web dashboard to see who is due, who missed a visit and who is high risk.
 - A mother can be assigned to several midwives. Each midwife sees only the mothers assigned to her; a clinic supervisor sees every mother at her clinic (DECIDED 24 Dec 2026).
 
-Background for humans (problem, users, team, pilot, funding): see [project/overview.md](project/overview.md).
+Background for humans (problem, users, team, pilot, funding): see [project/overview.md](project/overview.md). Business model: mothers never pay; organisations pay. Prices are still to be decided. See [project/business-model.md](project/business-model.md).
 
 ## 2. Goal and deliverables
 
@@ -95,7 +95,7 @@ Build one module at a time, in this order. Do not start a module until the modul
 2. Open only the module you are building. Each module file is complete for that module: tables, columns, enums, relationships, roles, rules, screens, endpoints and acceptance criteria.
 3. Check [TO-CONFIRM.md](TO-CONFIRM.md) for any TC item the module names.
    - Almost every item is now DECIDED (often a default that an admin can change in settings). Build it as the module says.
-   - The four open items (TC-37 to TC-40) do not block building. Build the way the item's "Build meanwhile" line says, never as a hard-coded value.
+   - The five open items (TC-37 to TC-41) do not block building. Build the way the item's "Build meanwhile" line says, never as a hard-coded value.
    - Clinical values (schedules, vaccines, thresholds) come only from the seeds in module 2, which cite their sources. Never add a clinical rule, schedule or threshold that is not in the spec. Ask.
 4. Write tests for every acceptance criterion. A module is done when all its acceptance criteria pass.
 5. Each table is defined once, in the module that creates it. Later modules only add columns where they say so.
@@ -108,7 +108,7 @@ Build one module at a time, in this order. Do not start a module until the modul
 - **DECIDED**: agreed by the project owner. Build it as written.
 - **DECIDED default**: settled with a safe, privacy-first default so building can go on. Build it as written; it is usually a setting or an editable list that an admin or the clinical lead can change later without code.
 - **DEFAULT**: a proposed technical choice. Use it unless the team changes it.
-- **TO CONFIRM (TC-xx)**: still open (only TC-37 to TC-40). Follow the "Build meanwhile" note in [TO-CONFIRM.md](TO-CONFIRM.md).
+- **TO CONFIRM (TC-xx)**: still open (only TC-37 to TC-41). Follow the "Build meanwhile" note in [TO-CONFIRM.md](TO-CONFIRM.md).
 
 ## 7. Table to module map
 
@@ -132,4 +132,5 @@ Build one module at a time, in this order. Do not start a module until the modul
 | [project/overview.md](project/overview.md) | Problem, solution, users |
 | [project/team.md](project/team.md) | Team and skills |
 | [project/pilot-and-funding.md](project/pilot-and-funding.md) | Pilot plan and Tony Elumelu Foundation application |
+| [project/business-model.md](project/business-model.md) | Who pays, what they get, income lines. Prices still to be decided |
 | [project/sops.md](project/sops.md) | SOPs to write for midwives and staff |

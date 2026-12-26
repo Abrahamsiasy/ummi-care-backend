@@ -2,6 +2,7 @@
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 @import 'overlayscrollbars/styles/overlayscrollbars.css';
 @import 'admin-lte/dist/css/adminlte.min.css';
+@import 'quill/dist/quill.snow.css';
 
 :root {
     --uc-primary: #0d6efd;
@@ -561,4 +562,38 @@ body.uc-admin .app-footer {
     .uc-split {
         grid-template-columns: 1fr;
     }
+}
+
+.uc-richtext .ql-toolbar.ql-snow,
+.uc-richtext .ql-container.ql-snow {
+    border-color: var(--bs-border-color);
+    font-family: inherit;
+}
+
+.uc-richtext .ql-toolbar.ql-snow {
+    border-radius: var(--bs-border-radius) var(--bs-border-radius) 0 0;
+}
+
+.uc-richtext .ql-container.ql-snow {
+    border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
+    font-size: 1rem;
+    min-height: 16rem;
+}
+
+.uc-richtext .ql-editor {
+    min-height: 16rem;
+}
+
+.uc-richtext.is-invalid .ql-toolbar.ql-snow,
+.uc-richtext.is-invalid .ql-container.ql-snow {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.uc-richtext-body p:last-child {
+    margin-bottom: 0;
+}
+
+.uc-richtext-body ul,
+.uc-richtext-body ol {
+    padding-left: 1.25rem;
 }

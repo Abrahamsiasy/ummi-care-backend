@@ -51,6 +51,7 @@ Create areas from the top down: state, then county, then payam, then boma.
 | Area | Yes, must be the lowest enabled area level |
 | Ownership | Yes |
 | Partner | No |
+| Organisation | No. Paying customer for this clinic. Existing clinics can stay unlinked |
 | Phone, Latitude, Longitude, Status, Services, Referral facility | No |
 
 3. Click **Save**.
@@ -68,6 +69,31 @@ If partners will view reports:
 3. Fill **Name**, **Type**, and **Status**. Those are required. Contact name, contact email, and country are optional.
 4. Tick the partner **Areas**.
 5. Click **Save**.
+
+## 5a. Organisations, pricing and usage
+
+Partner organisations in section 5 are for report access. Paying customers are a separate **Organisations** list. Only an admin can open these screens.
+
+1. Open **Settings**, then **Organisations**.
+2. Click **Create**.
+3. Fill **Name**, **Type**, **Status**, and **Billing plan**. Contact person, email, phone, contract dates, and notes are optional.
+4. Click **Save**.
+5. Open **Settings**, then **Clinics**, edit a clinic, and choose the **Organisation**.
+
+Prices start empty. Do not invent a price in the public pages.
+
+1. Open **Settings**, then **Pricing**.
+2. Fill currency, price per clinic per month, price per active mother per month, setup fee, and SMS price per message when they are decided.
+3. Click **Save**.
+
+Usage report:
+
+1. Open **Settings**, then **Usage report**.
+2. Choose an organisation and a month.
+3. The page shows active clinics, active mothers followed, SMS sent, and an estimated amount from the price settings.
+4. Export **CSV** or **PDF**. The export has counts only. It has no mother names or phone numbers.
+
+There is no payment gateway and no invoicing yet.
 
 ## 6. Roles and permissions
 
@@ -140,7 +166,7 @@ If no member is published, the Team page keeps the role list. Home page and navi
 
 1. Open **Settings**, then **News and blog**.
 2. Click **Create**.
-3. Choose **News** or **Blog**. Fill **Title** and **Body**. Excerpt, slug, SEO fields, cover image and publish date are optional.
+3. Choose **News** or **Blog**. Fill **Title** and **Body**. Use the editor toolbar for headings, bold, lists and links. Excerpt, slug, SEO fields, cover image and publish date are optional.
 4. Tick **Published** when the post should appear on the public website.
 5. Click **Save**.
 

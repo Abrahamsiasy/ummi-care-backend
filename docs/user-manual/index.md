@@ -90,7 +90,7 @@ These are the names in the left menu, when your role can open them:
 - **Mailbox**, with Inbox and Compose
 - **Expiring documents**
 - **My profile**
-- **Settings**, with: Areas, Clinics, Partner organisations, Roles and permissions, Languages, Consent texts, Website, Mail, Website members, News and blog, Careers, System settings, Lookup lists, Schedule templates, Message templates, Weekly tips
+- **Settings**, with: Areas, Clinics, Partner organisations, Organisations, Pricing, Usage report, Roles and permissions, Languages, Consent texts, Website, Mail, Website members, News and blog, Careers, System settings, Lookup lists, Schedule templates, Message templates, Weekly tips
 
 The language control in the top bar currently shows **Language: English** only.
 

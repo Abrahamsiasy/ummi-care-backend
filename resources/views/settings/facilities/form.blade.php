@@ -11,6 +11,9 @@
             <x-form.select name="area_id" label="Area" :options="$areas->pluck('name', 'id')" :value="$facility->area_id" />
             <x-form.select name="ownership" label="Ownership" :options="collect(\App\Enums\FacilityOwnership::cases())->mapWithKeys(fn ($c) => [$c->value => $c->value])" :value="$facility->ownership?->value" />
             <x-form.select name="partner_organization_id" label="Partner" :options="$partners->pluck('name', 'id')" :value="$facility->partner_organization_id" placeholder="None" />
+            @can('organisations.manage')
+                <x-form.select name="organisation_id" :label="__('settings.organisations')" :options="$organisations->pluck('name', 'id')" :value="$facility->organisation_id" :placeholder="__('settings.none')" />
+            @endcan
             <x-form.input name="phone" label="Phone" :value="$facility->phone" />
             <x-form.input name="latitude" label="Latitude" :value="$facility->latitude" />
             <x-form.input name="longitude" label="Longitude" :value="$facility->longitude" />

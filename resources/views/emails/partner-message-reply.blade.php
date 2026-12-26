@@ -1,7 +1,7 @@
 <x-mail::message>
 # {{ __('landing.mail_reply_heading') }}
 
-{{ $reply->body }}
+{!! app(\App\Services\HtmlContent::class)->render($reply->body) !!}
 
 ---
 

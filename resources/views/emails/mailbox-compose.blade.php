@@ -1,3 +1,3 @@
 <x-mail::message>
-{{ $mailboxMessage->body }}
+{!! app(\App\Services\HtmlContent::class)->render($mailboxMessage->body) !!}
 </x-mail::message>

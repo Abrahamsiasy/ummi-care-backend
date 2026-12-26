@@ -7,6 +7,7 @@ use App\Models\WebsiteJob;
 use App\Models\WebsitePost;
 use App\Services\ContactInboxService;
 use App\Services\ContactMessageService;
+use App\Services\PricingSettings;
 use App\Services\Settings;
 use App\Services\WebsiteService;
 use Illuminate\Http\RedirectResponse;
@@ -26,6 +27,7 @@ class LandingController extends Controller
             'members' => $website->showMembersOnHome() ? $website->publishedMembers() : collect(),
             'showMembersOnHome' => $website->showMembersOnHome(),
             'posts' => $website->publishedPosts(limit: 3),
+            'pricing' => PricingSettings::all(),
         ]);
     }
 
@@ -287,7 +289,7 @@ class LandingController extends Controller
                 ->with('success', __('landing.contact_thanks'));
         }
 
-        $message = $messages->store($request->safe()->only(['name', 'organisation', 'email', 'message']), $request->ip());
+        $message = $messages->store($request->safe()->only(['name', 'organisation', 'organisation_type', 'interested_in', 'email', 'message']), $request->ip());
         $inbox->notifyAdmin($message);
 
         return redirect()

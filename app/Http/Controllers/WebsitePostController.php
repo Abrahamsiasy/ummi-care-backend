@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\WebsitePost;
+use App\Rules\RichTextBody;
+use App\Services\HtmlContent;
 use App\Services\WebsiteService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -71,7 +73,7 @@ class WebsitePostController extends Controller
             'title' => ['required', 'string', 'max:180'],
             'slug' => ['nullable', 'string', 'max:200'],
             'excerpt' => ['nullable', 'string', 'max:400'],
-            'body' => ['required', 'string', 'max:50000'],
+            'body' => ['required', 'string', 'max:50000', new RichTextBody],
             'seo_title' => ['nullable', 'string', 'max:180'],
             'seo_description' => ['nullable', 'string', 'max:300'],
             'is_published' => ['sometimes', 'boolean'],
@@ -90,7 +92,7 @@ class WebsitePostController extends Controller
             'title' => $data['title'],
             'slug' => $website->uniqueSlug($data['title'], 'website_posts', $post?->id, $data['slug'] ?? null),
             'excerpt' => $data['excerpt'] ?? null,
-            'body' => $data['body'],
+            'body' => app(HtmlContent::class)->sanitize($data['body']),
             'seo_title' => $data['seo_title'] ?? null,
             'seo_description' => $data['seo_description'] ?? null,
             'is_published' => $published,

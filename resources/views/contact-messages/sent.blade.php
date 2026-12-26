@@ -45,7 +45,7 @@
                                                 {{ __('landing.admin_reply_'.$item['status'].'_status') }}
                                             </span>
                                             {{ $item['subject'] }} · {{ $item['email'] }}
-                                            <span class="fw-normal text-secondary"> — {{ \Illuminate\Support\Str::limit($item['body'], 90) }}</span>
+                                            <span class="fw-normal text-secondary"> — {{ \Illuminate\Support\Str::limit(app(\App\Services\HtmlContent::class)->plain($item['body']), 90) }}</span>
                                         </span>
                                         <span class="text-secondary small text-md-end" style="min-width: 8rem;">
                                             {{ $item['at']?->timezone(config('app.display_timezone', 'Africa/Juba'))->format('Y-m-d H:i') }}

@@ -2,10 +2,13 @@ import './bootstrap';
 import * as bootstrap from 'bootstrap';
 import 'admin-lte';
 import { OverlayScrollbars } from 'overlayscrollbars';
+import { setupRichText } from './richtext';
 
 window.bootstrap = bootstrap;
 
 document.addEventListener('DOMContentLoaded', () => {
+    setupRichText();
+
     const sidebarWrapper = document.querySelector('.sidebar-wrapper');
     const isMobile = window.innerWidth <= 992;
 

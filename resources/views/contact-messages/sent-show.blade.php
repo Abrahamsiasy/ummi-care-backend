@@ -21,7 +21,7 @@
                             — {{ $mailboxMessage->error }}
                         @endif
                     </p>
-                    <div class="mb-0" style="white-space: pre-wrap;">{{ $mailboxMessage->body }}</div>
+                    <x-rich-html :body="$mailboxMessage->body" />
                 </div>
             </div>
         </div>

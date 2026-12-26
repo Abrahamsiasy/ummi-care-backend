@@ -78,7 +78,7 @@
         @csrf
         @method('PUT')
         @foreach ($groups as $group => $settings)
-            @continue(in_array($group, ['branding', 'website', 'mail'], true))
+            @continue(in_array($group, ['branding', 'website', 'mail', 'pricing'], true))
             <x-card :title="ucfirst($group)" class="mb-3">
                 @foreach ($settings as $setting)
                     <div class="mb-3">

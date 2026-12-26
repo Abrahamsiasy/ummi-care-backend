@@ -2,9 +2,9 @@
 
 [Back to README](README.md)
 
-Last updated: 24 Dec 2026. Almost every question is now settled. Abi's instruction (24 Dec 2026): the SMS provider is a technical matter, and the other questions are settled by sensible, compliance-minded defaults. So each item below is either **DECIDED** (by Abi) or **DECIDED default** (a privacy-first, least-privilege default, usually a setting or an editable list that an admin or the clinical lead can change later without code).
+Last updated: 26 Dec 2026. Almost every question is now settled. Abi's instruction (24 Dec 2026): the SMS provider is a technical matter, and the other questions are settled by sensible, compliance-minded defaults. So each item below is either **DECIDED** (by Abi) or **DECIDED default** (a privacy-first, least-privilege default, usually a setting or an editable list that an admin or the clinical lead can change later without code).
 
-Only four items stay open. None of them blocks building; they block starting the pilot.
+Five items stay open. None of them blocks building. TC-37 to TC-40 block starting the pilot. TC-41 blocks publishing prices.
 
 Owners: **Abi** (tech), **Lead** (physiotherapist lead and medical advisers), **Midwives**, **Partners**.
 
@@ -16,6 +16,7 @@ Owners: **Abi** (tech), **Lead** (physiotherapist lead and medical advisers), **
 | 2 | TC-38 | Vaccine ages not confirmed from an official source: pneumococcal (PCV) and rotavirus (introduced 2025), the second IPV dose (introduced 2021), whether a hepatitis B birth dose is given, and the Td schedule for pregnant women. Where I looked: WHO/UNICEF coverage estimates for South Sudan (revised 7 Jul 2026, confirms the introductions but gives no ages), the 2017 EPI Coverage Survey schedule table (Ministry of Health, UNICEF, WHO), the MCV2 introduction press release (Aug 2025) and the African Vaccination Week 2025 release. Needed: the current Ministry of Health EPI schedule card. | Lead | baby schedule completeness | Vaccines seeded in `vaccines`; PCV and rotavirus inactive; no template items for them (module 2 section 9). Adding them later is a new template version, no code change. |
 | 3 | TC-39 | Real pilot locations and people: which state, county, payam and bomas, which clinics, which midwives and supervisors. | Lead, Midwives | loading real data | Entered by an admin in settings or by CSV import (module 2 sections 1, 2, 11). Local and staging use `SampleLocationsSeeder` data labelled `SAMPLE -`. |
 | 4 | TC-40 | Legal and ethics check: which legal entity runs the system and holds the data; Ministry of Health or ethics approval for collecting pilot data; whether South Sudan law requires health data to stay in the country or to be kept for a minimum time; the legal age and guardian rules for consent under 18; data processing agreements with the hosting and SMS companies. | Abi, Lead | pilot start | Built to the privacy rules in [CONVENTIONS.md](CONVENTIONS.md) section 4 and the defaults in modules 1 and 4 (hosting with a data processing agreement, guardian co-consent under 18, manual anonymising only). |
+| 5 | TC-41 | Prices and contract terms: price per clinic per month, price per active mother per month, setup and training fee, SMS price per message, currency, reporting-package terms, and the wording of organisation contracts. | Abi | publishing prices (not building) | Price settings start empty. The landing page shows "Contact us for pricing" until an admin sets a price. Usage reports estimate from those settings and do not create invoices. See [project/business-model.md](project/business-model.md). |
 
 ## Decisions log
 

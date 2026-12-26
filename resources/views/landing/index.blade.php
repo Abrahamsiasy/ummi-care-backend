@@ -10,6 +10,8 @@
     @include('landing.partials.story')
     @include('landing.partials.how')
     @include('landing.partials.features')
+    @include('landing.partials.who-pays')
+    @include('landing.partials.plans')
     @include('landing.partials.timeline')
     @include('landing.partials.privacy')
     @include('landing.partials.pilot')

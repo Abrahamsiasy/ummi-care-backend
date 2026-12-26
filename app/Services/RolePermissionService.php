@@ -16,7 +16,7 @@ class RolePermissionService
     public static function permissions(): array
     {
         return [
-            'settings.manage', 'areas.manage', 'facilities.manage', 'partners.manage', 'roles.manage', 'languages.manage',
+            'settings.manage', 'areas.manage', 'facilities.manage', 'partners.manage', 'organisations.manage', 'roles.manage', 'languages.manage',
             'lookups.manage', 'lookups.approve_clinical',
             'schedule_templates.manage', 'schedule_templates.approve',
             'message_templates.manage', 'message_templates.approve', 'messages.view_log',
@@ -36,7 +36,7 @@ class RolePermissionService
      */
     public static function matrix(): array
     {
-        $settings = ['settings.manage', 'areas.manage', 'facilities.manage', 'partners.manage', 'roles.manage', 'languages.manage'];
+        $settings = ['settings.manage', 'areas.manage', 'facilities.manage', 'partners.manage', 'organisations.manage', 'roles.manage', 'languages.manage'];
         $viewCare = ['mothers.view', 'babies.view', 'visits.view'];
         $writeCare = ['mothers.create', 'mothers.update', 'babies.create', 'babies.update'];
         $record = ['health.record', 'visits.record', 'followups.record', 'referrals.manage'];

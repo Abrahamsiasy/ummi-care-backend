@@ -15,6 +15,16 @@ class StoreFacilityRequest extends FormRequest
         return $this->user()?->can('create', Facility::class) ?? false;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->input('organisation_id') === '') {
+            $this->merge(['organisation_id' => null]);
+        }
+        if ($this->input('partner_organization_id') === '') {
+            $this->merge(['partner_organization_id' => null]);
+        }
+    }
+
     public function rules(): array
     {
         $id = $this->route('facility')?->id;
@@ -26,6 +36,7 @@ class StoreFacilityRequest extends FormRequest
             'area_id' => ['required', 'exists:areas,id'],
             'ownership' => ['required', Rule::enum(FacilityOwnership::class)],
             'partner_organization_id' => ['nullable', 'exists:partner_organizations,id'],
+            'organisation_id' => ['nullable', 'exists:organisations,id'],
             'address' => ['nullable', 'string', 'max:255'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],

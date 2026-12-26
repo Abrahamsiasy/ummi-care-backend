@@ -35,7 +35,7 @@
             @if ($post->excerpt)
                 <p class="lead">{{ $post->excerpt }}</p>
             @endif
-            <div class="landing-legal-body">{!! nl2br(e($post->body)) !!}</div>
+            <x-rich-html class="landing-legal-body" :body="$post->body" />
             <p class="mt-4 mb-0">
                 <a href="{{ $post->type === 'blog' ? route('landing.blog') : route('landing.news') }}">{{ __('landing.back_to_list') }}</a>
             </p>

@@ -288,6 +288,16 @@ body.login-page {
     white-space: normal;
 }
 
+.landing-legal-body h2,
+.landing-legal-body h3 {
+    margin-top: 1.25rem;
+}
+
+.landing-legal-body ul,
+.landing-legal-body ol {
+    padding-left: 1.25rem;
+}
+
 .landing-footer-links {
     columns: 2;
 }

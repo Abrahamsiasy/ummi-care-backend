@@ -3,7 +3,7 @@
 These FAQ or page answers were written carefully because the project documents do not settle the point. They should be checked before the page is treated as final public copy.
 
 1. **How much does it cost mothers?**  
-   The docs do not say that Ummi Care is free for mothers, and they do not set a fee. The landing page says the documents do not set a fee, and that the revenue model after the pilot is still to be confirmed.
+   Settled in [project/business-model.md](project/business-model.md): mothers never pay. SMS and the app are free for them. Organisation prices are still to be decided (TC-41).
 
 2. **Which areas are covered?**  
    TC-39 is still open. The page says the pilot is planned for one area and the location is still to be confirmed.
@@ -18,7 +18,7 @@ These FAQ or page answers were written carefully because the project documents d
    English is first. Juba Arabic is seeded but disabled. The page does not claim that Juba Arabic SMS is already live.
 
 6. **Cost of SMS to mothers**  
-   The docs do not say who pays for SMS airtime or whether mothers pay to receive messages.
+   Settled: mothers do not pay for SMS. Organisations are billed SMS at cost plus a small margin. The SMS price is still to be decided (TC-41).
 
 7. **Team names**  
    `team.md` names the tech lead. The landing page lists roles only, with no personal names or photos.

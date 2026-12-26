@@ -16,11 +16,7 @@
             <x-form.input name="title" :label="__('settings.post_title')" :value="$post->title" required />
             <x-form.input name="slug" :label="__('settings.post_slug')" :value="$post->slug" />
             <x-form.input name="excerpt" :label="__('settings.post_excerpt')" :value="$post->excerpt" />
-            <div class="mb-3">
-                <label class="form-label" for="body">{{ __('settings.post_body') }}</label>
-                <textarea class="form-control @error('body') is-invalid @enderror" id="body" name="body" rows="10" required>{{ old('body', $post->body) }}</textarea>
-                @error('body')<div class="invalid-feedback">{{ $message }}</div>@enderror
-            </div>
+            <x-form.richtext name="body" :label="__('settings.post_body')" :value="$post->body" rows="12" />
             <x-form.input name="seo_title" :label="__('settings.seo_title')" :value="$post->seo_title" />
             <x-form.input name="seo_description" :label="__('settings.seo_description')" :value="$post->seo_description" />
             <x-form.input name="published_at" type="datetime-local" :label="__('settings.published_at')" :value="old('published_at', optional($post->published_at)->format('Y-m-d\\TH:i'))" />

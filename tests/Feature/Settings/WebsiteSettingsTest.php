@@ -4,6 +4,7 @@ namespace Tests\Feature\Settings;
 
 use App\Enums\RoleName;
 use App\Models\WebsiteMember;
+use App\Models\WebsitePost;
 use App\Services\Settings;
 
 class WebsiteSettingsTest extends SettingsTestCase
@@ -128,5 +129,51 @@ class WebsiteSettingsTest extends SettingsTestCase
         $this->get(route('landing.careers'))
             ->assertOk()
             ->assertSee('Data clerk');
+    }
+
+    public function test_admin_can_publish_a_rich_text_blog_post(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->get(route('settings.posts.create'))
+            ->assertOk()
+            ->assertSee('data-richtext', false);
+
+        $this->actingAs($admin)
+            ->post(route('settings.posts.store'), [
+                'type' => 'blog',
+                'title' => 'Clinic notes',
+                'body' => '<p>The team plans a <strong>workshop</strong>.</p><script>alert(1)</script>',
+                'is_published' => '1',
+            ])
+            ->assertRedirect(route('settings.posts.index'));
+
+        $post = WebsitePost::query()->where('slug', 'clinic-notes')->first();
+        $this->assertNotNull($post);
+        $this->assertStringContainsString('<strong>workshop</strong>', $post->body);
+        $this->assertStringNotContainsString('<script>', $post->body);
+
+        $this->post(route('logout'));
+
+        $this->get(route('landing.blog.show', $post->slug))
+            ->assertOk()
+            ->assertSee('<strong>workshop</strong>', false)
+            ->assertDontSee('<script>alert(1)</script>', false);
+    }
+
+    public function test_empty_rich_text_body_is_rejected(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)
+            ->from(route('settings.posts.create'))
+            ->post(route('settings.posts.store'), [
+                'type' => 'news',
+                'title' => 'Empty body',
+                'body' => '<p><br></p>',
+            ])
+            ->assertRedirect(route('settings.posts.create'))
+            ->assertSessionHasErrors('body');
     }
 }

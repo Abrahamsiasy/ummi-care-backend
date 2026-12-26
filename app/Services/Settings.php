@@ -139,6 +139,11 @@ class Settings
             'mail.from_address' => '',
             'mail.from_name' => '',
             'mail.notify_email' => '',
+            'pricing.currency' => '',
+            'pricing.per_clinic_month' => '',
+            'pricing.per_mother_month' => '',
+            'pricing.setup_fee' => '',
+            'pricing.sms_per_message' => '',
         ];
     }
 

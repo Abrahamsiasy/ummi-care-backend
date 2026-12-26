@@ -111,6 +111,11 @@ class SystemSettingSeeder extends Seeder
             'mail.from_address' => [SettingType::String, 'mail', 'From address for website mail. Empty uses the server file.'],
             'mail.from_name' => [SettingType::String, 'mail', 'From name for website mail. Empty uses the app name.'],
             'mail.notify_email' => [SettingType::String, 'mail', 'Inbox that receives Partner with us notices. Empty uses the website contact email.'],
+            'pricing.currency' => [SettingType::String, 'pricing', 'Currency for organisation prices. Empty until decided.'],
+            'pricing.per_clinic_month' => [SettingType::String, 'pricing', 'Price per clinic per month. Empty until decided.'],
+            'pricing.per_mother_month' => [SettingType::String, 'pricing', 'Price per active mother per month. Empty until decided.'],
+            'pricing.setup_fee' => [SettingType::String, 'pricing', 'One-time setup and training fee per new clinic. Empty until decided.'],
+            'pricing.sms_per_message' => [SettingType::String, 'pricing', 'SMS price per message. Empty until decided.'],
         ];
 
         $definitions = [];

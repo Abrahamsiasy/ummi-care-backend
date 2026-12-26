@@ -45,6 +45,7 @@ use App\Models\MotherMidwifeAssignment;
 use App\Models\MotherRiskFactor;
 use App\Models\MotherTransfer;
 use App\Models\ObstetricHistory;
+use App\Models\Organisation;
 use App\Models\PartnerOrganization;
 use App\Models\PncDetail;
 use App\Models\Pregnancy;
@@ -173,6 +174,7 @@ class AppServiceProvider extends ServiceProvider
             'area' => Area::class,
             'facility' => Facility::class,
             'partner_organization' => PartnerOrganization::class,
+            'organisation' => Organisation::class,
             'language' => Language::class,
             'consent_text' => ConsentText::class,
             'system_setting' => SystemSetting::class,

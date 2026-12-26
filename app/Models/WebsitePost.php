@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\Auditable;
+use App\Services\HtmlContent;
 use Database\Factories\WebsitePostFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -39,6 +40,6 @@ class WebsitePost extends Model
 
     public function seoDescription(): string
     {
-        return $this->seo_description ?: ($this->excerpt ?: str($this->body)->limit(160)->toString());
+        return $this->seo_description ?: ($this->excerpt ?: str(app(HtmlContent::class)->plain($this->body))->limit(160)->toString());
     }
 }

@@ -34,9 +34,7 @@
                                 @error('subject')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
                             <div class="col-12">
-                                <label class="form-label" for="body">{{ __('landing.admin_message') }}</label>
-                                <textarea class="form-control @error('body') is-invalid @enderror" id="body" name="body" rows="12" required style="min-height: 16rem;">{{ old('body') }}</textarea>
-                                @error('body')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                <x-form.richtext name="body" :label="__('landing.admin_message')" rows="12" />
                             </div>
                         </div>
                     </div>

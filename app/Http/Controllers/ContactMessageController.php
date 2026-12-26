@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\ContactMessage;
 use App\Models\ContactMessageReply;
 use App\Models\MailboxMessage;
+use App\Rules\RichTextBody;
 use App\Services\ContactInboxService;
+use App\Services\HtmlContent;
 use App\Services\MailSettingsService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -105,8 +107,9 @@ class ContactMessageController extends Controller
             'to_email' => ['required', 'email', 'max:150'],
             'to_name' => ['nullable', 'string', 'max:150'],
             'subject' => ['required', 'string', 'max:180'],
-            'body' => ['required', 'string', 'max:5000'],
+            'body' => ['required', 'string', 'max:20000', new RichTextBody],
         ]);
+        $data['body'] = app(HtmlContent::class)->sanitize($data['body']);
 
         if (! $mail->canSend()) {
             return back()->withErrors(['body' => __('landing.admin_compose_unconfigured')])->withInput();
@@ -140,8 +143,9 @@ class ContactMessageController extends Controller
         $this->authorize('reply', $contactMessage);
 
         $data = $request->validate([
-            'body' => ['required', 'string', 'max:5000'],
+            'body' => ['required', 'string', 'max:20000', new RichTextBody],
         ]);
+        $data['body'] = app(HtmlContent::class)->sanitize($data['body']);
 
         if (! $mail->canSend()) {
             return back()->withErrors(['body' => __('landing.admin_reply_unconfigured')])->withInput();

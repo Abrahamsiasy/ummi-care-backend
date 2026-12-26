@@ -41,6 +41,16 @@
                                 <div>
                                     <p class="mb-0 fw-semibold">{{ $message->name }}</p>
                                     <small class="text-secondary">{{ $message->email }} — {{ $message->organisation }}</small>
+                                    @if ($message->organisation_type || $message->interested_in)
+                                        <div class="small text-secondary">
+                                            @if ($message->organisation_type)
+                                                {{ __('landing.contact_organisation_type') }}: {{ __('landing.organisation_type_'.$message->organisation_type) }}
+                                            @endif
+                                            @if ($message->interested_in)
+                                                · {{ __('landing.contact_interested_in') }}: {{ __('landing.interested_in_'.$message->interested_in) }}
+                                            @endif
+                                        </div>
+                                    @endif
                                 </div>
                                 <small class="text-secondary">{{ $message->created_at?->timezone(config('app.display_timezone', 'Africa/Juba'))->format('Y-m-d H:i') }}</small>
                             </div>
@@ -79,7 +89,7 @@
                                 — {{ $reply->error }}
                             @endif
                         </p>
-                        <div class="mb-0" style="white-space: pre-wrap;">{{ $reply->body }}</div>
+                        <x-rich-html :body="$reply->body" />
                     </div>
                 </div>
             @endforeach

@@ -23,7 +23,7 @@ Application prep:
 - [ ] Problem
 - [ ] Solution
 - [ ] Market and users
-- [ ] Revenue model (TO CONFIRM: for example paid by NGOs, clinics or health partners)
+- [ ] Revenue model (see [business-model.md](business-model.md): mothers never pay; organisations pay. Prices still TO CONFIRM, TC-41)
 - [ ] Traction so far
 - [ ] Use of the US$5,000
 - [ ] Lead applicant ID or passport
@@ -37,4 +37,4 @@ Application prep:
 
 - Pilot location and size
 - Registered entity: where and under whose name
-- Revenue model after the pilot
+- Prices and contract terms (TC-41). The income lines are in [business-model.md](business-model.md).
