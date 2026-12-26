@@ -16,4 +16,14 @@ class ContactMessagePolicy
     {
         return $user->can('settings.manage');
     }
+
+    public function reply(User $user, ContactMessage $contactMessage): bool
+    {
+        return $user->can('settings.manage');
+    }
+
+    public function create(User $user): bool
+    {
+        return $user->can('settings.manage');
+    }
 }

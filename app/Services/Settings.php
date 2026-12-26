@@ -130,6 +130,15 @@ class Settings
             'website.show_members_in_nav' => false,
             'website.seo_title' => '',
             'website.seo_description' => '',
+            'mail.mailer' => 'env',
+            'mail.host' => '',
+            'mail.port' => 587,
+            'mail.username' => '',
+            'mail.password' => '',
+            'mail.encryption' => 'tls',
+            'mail.from_address' => '',
+            'mail.from_name' => '',
+            'mail.notify_email' => '',
         ];
     }
 

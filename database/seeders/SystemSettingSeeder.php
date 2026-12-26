@@ -102,6 +102,15 @@ class SystemSettingSeeder extends Seeder
             'website.show_members_in_nav' => [SettingType::Bool, 'website', 'Show the Team link in the public website navigation.'],
             'website.seo_title' => [SettingType::String, 'website', 'Home page title for search and AI indexes. Empty uses the default.'],
             'website.seo_description' => [SettingType::String, 'website', 'Home page description for search and AI indexes. Empty uses the default.'],
+            'mail.mailer' => [SettingType::String, 'mail', 'Mail transport: env uses the server file, log writes locally, smtp sends through a mail server.'],
+            'mail.host' => [SettingType::String, 'mail', 'SMTP host.'],
+            'mail.port' => [SettingType::Int, 'mail', 'SMTP port.'],
+            'mail.username' => [SettingType::String, 'mail', 'SMTP username.'],
+            'mail.password' => [SettingType::String, 'mail', 'SMTP password, stored encrypted.'],
+            'mail.encryption' => [SettingType::String, 'mail', 'SMTP encryption: none, tls, or ssl.'],
+            'mail.from_address' => [SettingType::String, 'mail', 'From address for website mail. Empty uses the server file.'],
+            'mail.from_name' => [SettingType::String, 'mail', 'From name for website mail. Empty uses the app name.'],
+            'mail.notify_email' => [SettingType::String, 'mail', 'Inbox that receives Partner with us notices. Empty uses the website contact email.'],
         ];
 
         $definitions = [];

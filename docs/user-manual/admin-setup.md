@@ -115,6 +115,17 @@ The register form shows every consent type. Registration needs a data-storage co
 
 These details appear on the public website footer, login page, and the terms and privacy pages.
 
+## 10a. Mail
+
+1. Open **Settings**, then **Mail**.
+2. Choose **Use the server mail file**, **Local log**, or **SMTP**.
+3. For SMTP, fill host, port, username, password, and encryption.
+4. Fill **From address** and **From name** if they should replace the server file.
+5. Fill **Notify email**. Partner with us notices go there. If it is empty, the website contact email is used.
+6. Click **Save**.
+
+A Partner with us message is always saved in **Mailbox**, then **Inbox**. If mail is ready, a notice is also sent. Open a message to reply by email. Click **Compose** to send a new email. If SMTP is selected, Compose and Reply use that server. If mail is not ready, or sending fails, the incoming message stays in the inbox so you can still read it.
+
 ## 11. Website members
 
 1. Open **Settings**, then **Website members**.

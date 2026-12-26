@@ -33,7 +33,7 @@ class SystemSettingController extends Controller
 
         foreach ($request->input('settings', []) as $key => $value) {
             $setting = SystemSetting::query()->where('key', $key)->first();
-            if (! $setting || str_starts_with($key, 'branding.') || str_starts_with($key, 'website.')) {
+            if (! $setting || str_starts_with($key, 'branding.') || str_starts_with($key, 'website.') || str_starts_with($key, 'mail.')) {
                 continue;
             }
             Settings::set($key, $this->castInput($setting, $value));

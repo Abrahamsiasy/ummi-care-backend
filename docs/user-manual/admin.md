@@ -67,6 +67,10 @@ An admin can delete a mother record only with a reason. The mother record page d
 
 If consent to store health data was withdrawn, open **Anonymise list**, choose a clinical lead, and click **Anonymise**. Anonymising needs two different users.
 
+## Contact messages
+
+Click **Mailbox**. Partner with us submissions appear in **Inbox**. Use **Unread** and **Sent**. The Inbox count is unread messages only. Opening a message records it as seen, and that count drops. Then click **Reply** to answer by email when **Settings**, then **Mail**, is ready. Click **Compose** to write a new email. If SMTP is selected and ready, Send uses that server. If mail is not ready, incoming messages are still saved in Inbox.
+
 ## Settings
 
 Admins can open every **Settings** item listed in [index.md](index.md). Day-to-day changes use the same screens as first-time setup.

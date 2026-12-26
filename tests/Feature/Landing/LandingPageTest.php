@@ -132,16 +132,39 @@ class LandingPageTest extends TestCase
             'email' => 'lead@example.org',
         ]);
 
+        $this->assertNull($message->read_at);
+
         $this->actingAs($admin)
             ->get(route('contact-messages.index'))
             ->assertOk()
             ->assertSee('Clinic Lead')
-            ->assertSee('lead@example.org');
+            ->assertSee('lead@example.org')
+            ->assertViewHas('unreadCount', 1);
 
         $this->actingAs($admin)
             ->get(route('contact-messages.show', $message))
             ->assertOk()
-            ->assertSee($message->message);
+            ->assertSee($message->message)
+            ->assertSee(__('landing.admin_reply'));
+
+        $this->assertNotNull($message->fresh()->read_at);
+
+        $this->actingAs($admin)
+            ->get(route('contact-messages.index', ['folder' => 'unread']))
+            ->assertOk()
+            ->assertDontSee('Clinic Lead')
+            ->assertSee(__('landing.admin_empty_unread'))
+            ->assertViewHas('unreadCount', 0);
+
+        $this->actingAs($admin)
+            ->get(route('contact-messages.compose', $message))
+            ->assertOk()
+            ->assertSee(__('landing.admin_reply_send'));
+
+        $this->actingAs($admin)
+            ->get(route('contact-messages.create'))
+            ->assertOk()
+            ->assertSee(__('landing.admin_compose_send'));
     }
 
     public function test_midwife_cannot_view_contact_messages(): void

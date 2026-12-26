@@ -3,6 +3,7 @@
 namespace App\Models\Concerns;
 
 use App\Enums\AuditAction;
+use App\Models\SystemSetting;
 use App\Services\AuditLogger;
 use Illuminate\Database\Eloquent\Model;
 
@@ -73,6 +74,10 @@ trait Auditable
         }
 
         unset($values['password'], $values['remember_token']);
+
+        if ($model instanceof SystemSetting && $model->key === 'mail.password' && array_key_exists('value', $values)) {
+            $values['value'] = '[encrypted]';
+        }
 
         return $values;
     }

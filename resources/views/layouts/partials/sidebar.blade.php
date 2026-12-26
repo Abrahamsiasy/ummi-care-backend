@@ -7,6 +7,7 @@
         ['can' => 'languages.manage', 'route' => 'settings.languages.index', 'label' => __('settings.languages'), 'match' => 'settings.languages.*', 'icon' => 'bi-translate'],
         ['can' => 'settings.manage', 'route' => 'settings.consent.index', 'label' => __('settings.consent'), 'match' => 'settings.consent.*', 'icon' => 'bi-file-earmark-check'],
         ['can' => 'settings.manage', 'route' => 'settings.website.edit', 'label' => __('settings.website'), 'match' => 'settings.website.*', 'icon' => 'bi-globe'],
+        ['can' => 'settings.manage', 'route' => 'settings.mail.edit', 'label' => __('settings.mail'), 'match' => 'settings.mail.*', 'icon' => 'bi-envelope-at'],
         ['can' => 'settings.manage', 'route' => 'settings.members.index', 'label' => __('settings.members'), 'match' => 'settings.members.*', 'icon' => 'bi-person-badge'],
         ['can' => 'settings.manage', 'route' => 'settings.posts.index', 'label' => __('settings.posts'), 'match' => 'settings.posts.*', 'icon' => 'bi-newspaper'],
         ['can' => 'settings.manage', 'route' => 'settings.jobs.index', 'label' => __('settings.jobs'), 'match' => 'settings.jobs.*', 'icon' => 'bi-briefcase'],
@@ -127,11 +128,36 @@
                     </li>
                 @endcan
                 @can('viewAny', \App\Models\ContactMessage::class)
-                    <li class="nav-item">
-                        <a href="{{ route('contact-messages.index') }}" class="nav-link {{ request()->routeIs('contact-messages.*') ? 'active' : '' }}">
+                    <li class="nav-item {{ request()->routeIs('contact-messages.*') ? 'menu-open' : '' }}">
+                        <a href="#" class="nav-link {{ request()->routeIs('contact-messages.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-envelope"></i>
-                            <p>{{ __('landing.admin_messages') }}</p>
+                            <p>
+                                {{ __('landing.admin_mailbox') }}
+                                @if (($unreadContactMessages ?? 0) > 0)
+                                    <span class="badge text-bg-primary ms-1">{{ $unreadContactMessages }}</span>
+                                @endif
+                                <i class="nav-arrow bi bi-chevron-right"></i>
+                            </p>
                         </a>
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a href="{{ route('contact-messages.index') }}" class="nav-link {{ request()->routeIs('contact-messages.index') || request()->routeIs('contact-messages.show') || request()->routeIs('contact-messages.compose') || request()->routeIs('contact-messages.sent.show') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-inbox"></i>
+                                    <p>
+                                        {{ __('landing.admin_inbox') }}
+                                        @if (($unreadContactMessages ?? 0) > 0)
+                                            <span class="badge text-bg-primary ms-1">{{ $unreadContactMessages }}</span>
+                                        @endif
+                                    </p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('contact-messages.create') }}" class="nav-link {{ request()->routeIs('contact-messages.create') ? 'active' : '' }}">
+                                    <i class="nav-icon bi bi-pencil-square"></i>
+                                    <p>{{ __('landing.admin_compose') }}</p>
+                                </a>
+                            </li>
+                        </ul>
                     </li>
                 @endcan
                 @can('staff_documents.verify')

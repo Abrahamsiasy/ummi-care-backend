@@ -18,6 +18,7 @@ use App\Models\ConditionType;
 use App\Models\Consent;
 use App\Models\ConsentText;
 use App\Models\ContactMessage;
+use App\Models\ContactMessageReply;
 use App\Models\DangerSign;
 use App\Models\Delivery;
 use App\Models\Device;
@@ -32,6 +33,7 @@ use App\Models\LabResult;
 use App\Models\LabTestType;
 use App\Models\Language;
 use App\Models\Lookup;
+use App\Models\MailboxMessage;
 use App\Models\Medication;
 use App\Models\MedicationCatalog;
 use App\Models\MessageTemplate;
@@ -79,6 +81,7 @@ use App\Policies\AuditLogPolicy;
 use App\Policies\ContactMessagePolicy;
 use App\Policies\DevicePolicy;
 use App\Policies\LookupPolicy;
+use App\Policies\MailboxMessagePolicy;
 use App\Policies\ReportExportPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\SyncConflictPolicy;
@@ -86,6 +89,7 @@ use App\Policies\WebsiteJobPolicy;
 use App\Policies\WebsiteMemberPolicy;
 use App\Policies\WebsitePostPolicy;
 use App\Services\LookupService;
+use App\Services\MailSettingsService;
 use App\Services\Settings;
 use App\Services\WebsiteService;
 use App\Sms\Gateways\FakeSmsGateway;
@@ -122,6 +126,8 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
+        app(MailSettingsService::class)->apply();
+
         Notification::extend('sms', fn ($app) => $app->make(SmsChannel::class));
 
         Gate::before(function (User $user, string $ability): ?bool {
@@ -134,6 +140,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Device::class, DevicePolicy::class);
         Gate::policy(SyncConflict::class, SyncConflictPolicy::class);
         Gate::policy(ContactMessage::class, ContactMessagePolicy::class);
+        Gate::policy(MailboxMessage::class, MailboxMessagePolicy::class);
         Gate::policy(WebsiteMember::class, WebsiteMemberPolicy::class);
         Gate::policy(WebsitePost::class, WebsitePostPolicy::class);
         Gate::policy(WebsiteJob::class, WebsiteJobPolicy::class);
@@ -230,11 +237,22 @@ class AppServiceProvider extends ServiceProvider
             'website_member' => WebsiteMember::class,
             'website_post' => WebsitePost::class,
             'website_job' => WebsiteJob::class,
+            'contact_message' => ContactMessage::class,
+            'contact_message_reply' => ContactMessageReply::class,
+            'mailbox_message' => MailboxMessage::class,
         ]);
 
         View::composer(['layouts.app', 'layouts.guest', 'layouts.landing', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login', 'landing.index', 'landing.credits', 'landing.legal', 'landing.funding', 'landing.team', 'landing.posts.index', 'landing.posts.show', 'landing.careers.index', 'landing.careers.show'], function ($view): void {
             $view->with('branding', Settings::branding());
             $view->with('website', app(WebsiteService::class)->publicDetails());
+        });
+
+        View::composer('layouts.partials.sidebar', function ($view): void {
+            $unread = 0;
+            if (auth()->check() && auth()->user()->can('viewAny', ContactMessage::class)) {
+                $unread = ContactMessage::query()->whereNull('read_at')->count();
+            }
+            $view->with('unreadContactMessages', $unread);
         });
 
         View::composer('layouts.app', function ($view): void {

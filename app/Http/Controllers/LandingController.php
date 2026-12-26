@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreContactMessageRequest;
 use App\Models\WebsiteJob;
 use App\Models\WebsitePost;
+use App\Services\ContactInboxService;
 use App\Services\ContactMessageService;
 use App\Services\Settings;
 use App\Services\WebsiteService;
@@ -278,7 +279,7 @@ class LandingController extends Controller
         ]);
     }
 
-    public function storeContact(StoreContactMessageRequest $request, ContactMessageService $messages): RedirectResponse
+    public function storeContact(StoreContactMessageRequest $request, ContactMessageService $messages, ContactInboxService $inbox): RedirectResponse
     {
         if ($request->filled('website')) {
             return redirect()
@@ -286,7 +287,8 @@ class LandingController extends Controller
                 ->with('success', __('landing.contact_thanks'));
         }
 
-        $messages->store($request->safe()->only(['name', 'organisation', 'email', 'message']), $request->ip());
+        $message = $messages->store($request->safe()->only(['name', 'organisation', 'email', 'message']), $request->ip());
+        $inbox->notifyAdmin($message);
 
         return redirect()
             ->to(route('landing').'#partner')

@@ -16,6 +16,7 @@ use App\Http\Controllers\FollowupController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LookupController;
+use App\Http\Controllers\MailSettingController;
 use App\Http\Controllers\MessageTemplateController;
 use App\Http\Controllers\MotherAccountController;
 use App\Http\Controllers\MotherController;
@@ -91,7 +92,12 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
 
     Route::get('/contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
+    Route::get('/contact-messages/compose', [ContactMessageController::class, 'create'])->name('contact-messages.create');
+    Route::post('/contact-messages/compose', [ContactMessageController::class, 'send'])->name('contact-messages.send');
+    Route::get('/contact-messages/sent/{mailboxMessage}', [ContactMessageController::class, 'showSent'])->name('contact-messages.sent.show');
+    Route::get('/contact-messages/{contactMessage}/compose', [ContactMessageController::class, 'compose'])->name('contact-messages.compose');
     Route::get('/contact-messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('contact-messages.show');
+    Route::post('/contact-messages/{contactMessage}/reply', [ContactMessageController::class, 'reply'])->name('contact-messages.reply');
 
     Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
     Route::get('/staff/create', [StaffController::class, 'create'])->name('staff.create');
@@ -238,6 +244,8 @@ Route::middleware('auth')->group(function (): void {
 
         Route::get('website', [WebsiteSettingController::class, 'edit'])->name('website.edit');
         Route::put('website', [WebsiteSettingController::class, 'update'])->name('website.update');
+        Route::get('mail', [MailSettingController::class, 'edit'])->name('mail.edit');
+        Route::put('mail', [MailSettingController::class, 'update'])->name('mail.update');
         Route::resource('members', WebsiteMemberController::class)->except(['show'])->parameters(['members' => 'member']);
         Route::resource('posts', WebsitePostController::class)->except(['show']);
         Route::resource('jobs', WebsiteJobController::class)->except(['show']);
