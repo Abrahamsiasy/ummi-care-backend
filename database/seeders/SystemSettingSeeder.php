@@ -90,6 +90,18 @@ class SystemSettingSeeder extends Seeder
             'branding.favicon_path' => [SettingType::String, 'branding', 'Favicon file on the public disk.'],
             'branding.primary_color' => [SettingType::String, 'branding', 'Primary brand colour.'],
             'branding.sidebar_color' => [SettingType::String, 'branding', 'Sidebar brand colour.'],
+            'website.contact_email' => [SettingType::String, 'website', 'Public contact email shown on the website.'],
+            'website.contact_phone' => [SettingType::String, 'website', 'Public contact phone shown on the website.'],
+            'website.address' => [SettingType::String, 'website', 'Public street address or office location.'],
+            'website.city' => [SettingType::String, 'website', 'Public city or area.'],
+            'website.country' => [SettingType::String, 'website', 'Public country.'],
+            'website.organisation' => [SettingType::String, 'website', 'Organisation name shown on the website, if confirmed.'],
+            'website.terms' => [SettingType::String, 'website', 'Website terms and conditions. Empty uses the default text.'],
+            'website.privacy' => [SettingType::String, 'website', 'Website privacy notice. Empty uses the default text.'],
+            'website.show_members_on_home' => [SettingType::Bool, 'website', 'Show published members on the public home page.'],
+            'website.show_members_in_nav' => [SettingType::Bool, 'website', 'Show the Team link in the public website navigation.'],
+            'website.seo_title' => [SettingType::String, 'website', 'Home page title for search and AI indexes. Empty uses the default.'],
+            'website.seo_description' => [SettingType::String, 'website', 'Home page description for search and AI indexes. Empty uses the default.'],
         ];
 
         $definitions = [];

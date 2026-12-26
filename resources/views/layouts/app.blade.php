@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-bs-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @include('layouts.partials.branding-head')
 </head>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg uc-admin">
     <div class="app-wrapper">
         @include('layouts.partials.topbar')
         @include('layouts.partials.sidebar')
@@ -42,6 +42,9 @@
                     <div class="row align-items-center">
                         <div class="col-sm-6">
                             <h3 class="mb-0">@yield('title', __('layout.dashboard'))</h3>
+                            @hasSection('subtitle')
+                                <p class="uc-page-subtitle mb-0">@yield('subtitle')</p>
+                            @endif
                         </div>
                         <div class="col-sm-6">
                             @include('layouts.partials.breadcrumbs')

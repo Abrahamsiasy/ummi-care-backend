@@ -10,22 +10,25 @@
                 <span class="nav-link fw-semibold">{{ $branding['app_name'] ?? config('app.name') }}</span>
             </li>
         </ul>
-        <ul class="navbar-nav ms-auto align-items-center">
+        <ul class="navbar-nav ms-auto align-items-center gap-2">
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    {{ __('layout.language') }}: {{ __('layout.language_placeholder') }}
+                    <span class="d-none d-sm-inline">{{ __('layout.language') }}: </span>{{ __('layout.language_placeholder') }}
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end">
                     <li><span class="dropdown-item-text">{{ __('layout.language_placeholder') }}</span></li>
                 </ul>
             </li>
             <li class="nav-item">
-                <span class="nav-link">{{ auth()->user()->name }}</span>
+                <span class="uc-user-chip" title="{{ auth()->user()->name }}">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    <span class="d-none d-md-inline">{{ auth()->user()->name }}</span>
+                </span>
             </li>
             <li class="nav-item">
                 <form method="POST" action="{{ route('logout') }}" class="d-inline">
                     @csrf
-                    <button type="submit" class="btn btn-link nav-link">{{ __('auth.logout') }}</button>
+                    <button type="submit" class="btn btn-outline-primary btn-sm text-nowrap">{{ __('auth.logout') }}</button>
                 </form>
             </li>
         </ul>

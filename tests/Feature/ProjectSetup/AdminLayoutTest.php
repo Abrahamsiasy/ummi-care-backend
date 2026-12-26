@@ -24,9 +24,12 @@ class AdminLayoutTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('login-page', false)
-            ->assertSee('login-box', false)
+            ->assertSee('login-card', false)
+            ->assertSee(__('landing.staff_login'))
+            ->assertSee(route('landing'), false)
             ->assertDontSee('app-sidebar', false)
-            ->assertDontSee('app-header', false);
+            ->assertDontSee('app-header', false)
+            ->assertDontSee('login-box', false);
     }
 
     public function test_dashboard_home_renders_inside_the_adminlte_layout_after_login(): void

@@ -17,6 +17,7 @@ use App\Models\ComplicationType;
 use App\Models\ConditionType;
 use App\Models\Consent;
 use App\Models\ConsentText;
+use App\Models\ContactMessage;
 use App\Models\DangerSign;
 use App\Models\Delivery;
 use App\Models\Device;
@@ -69,16 +70,24 @@ use App\Models\Vaccination;
 use App\Models\Vaccine;
 use App\Models\Visit;
 use App\Models\VisitDangerSign;
+use App\Models\WebsiteJob;
+use App\Models\WebsiteMember;
+use App\Models\WebsitePost;
 use App\Models\WeeklyTip;
 use App\Notifications\Channels\SmsChannel;
 use App\Policies\AuditLogPolicy;
+use App\Policies\ContactMessagePolicy;
 use App\Policies\DevicePolicy;
 use App\Policies\LookupPolicy;
 use App\Policies\ReportExportPolicy;
 use App\Policies\RolePolicy;
 use App\Policies\SyncConflictPolicy;
+use App\Policies\WebsiteJobPolicy;
+use App\Policies\WebsiteMemberPolicy;
+use App\Policies\WebsitePostPolicy;
 use App\Services\LookupService;
 use App\Services\Settings;
+use App\Services\WebsiteService;
 use App\Sms\Gateways\FakeSmsGateway;
 use App\Support\LookupRegistry;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -124,6 +133,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(AuditLog::class, AuditLogPolicy::class);
         Gate::policy(Device::class, DevicePolicy::class);
         Gate::policy(SyncConflict::class, SyncConflictPolicy::class);
+        Gate::policy(ContactMessage::class, ContactMessagePolicy::class);
+        Gate::policy(WebsiteMember::class, WebsiteMemberPolicy::class);
+        Gate::policy(WebsitePost::class, WebsitePostPolicy::class);
+        Gate::policy(WebsiteJob::class, WebsiteJobPolicy::class);
 
         Gate::define('viewApiDocs', fn () => app()->environment(['local', 'staging']));
 
@@ -137,6 +150,10 @@ class AppServiceProvider extends ServiceProvider
             $token = $request->user()?->currentAccessToken()?->id;
 
             return Limit::perMinute(120)->by($token ?: $request->ip());
+        });
+
+        RateLimiter::for('landing-contact', function (Request $request) {
+            return Limit::perMinutes(10, 5)->by($request->ip());
         });
 
         foreach (LookupRegistry::all() as $model) {
@@ -210,10 +227,14 @@ class AppServiceProvider extends ServiceProvider
             'sync_mutation' => SyncMutation::class,
             'sync_conflict' => SyncConflict::class,
             'mother_account' => MotherAccount::class,
+            'website_member' => WebsiteMember::class,
+            'website_post' => WebsitePost::class,
+            'website_job' => WebsiteJob::class,
         ]);
 
-        View::composer(['layouts.app', 'layouts.guest', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login'], function ($view): void {
+        View::composer(['layouts.app', 'layouts.guest', 'layouts.landing', 'layouts.partials.sidebar', 'layouts.partials.topbar', 'auth.login', 'landing.index', 'landing.credits', 'landing.legal', 'landing.funding', 'landing.team', 'landing.posts.index', 'landing.posts.show', 'landing.careers.index', 'landing.careers.show'], function ($view): void {
             $view->with('branding', Settings::branding());
+            $view->with('website', app(WebsiteService::class)->publicDetails());
         });
 
         View::composer('layouts.app', function ($view): void {

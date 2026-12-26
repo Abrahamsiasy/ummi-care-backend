@@ -6,12 +6,14 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\BabyController;
 use App\Http\Controllers\ConsentTextController;
+use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DeliveryController;
 use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\ExpiringDocumentController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\FollowupController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\MessageTemplateController;
@@ -34,17 +36,35 @@ use App\Http\Controllers\StaffDocumentController;
 use App\Http\Controllers\SyncConflictController;
 use App\Http\Controllers\SystemSettingController;
 use App\Http\Controllers\VisitController;
+use App\Http\Controllers\WebsiteJobController;
+use App\Http\Controllers\WebsiteMemberController;
+use App\Http\Controllers\WebsitePostController;
+use App\Http\Controllers\WebsiteSettingController;
 use App\Http\Controllers\WeeklyTipController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/webhooks/sms/{driver}', [SmsWebhookController::class, 'receipt']);
 Route::post('/webhooks/sms/{driver}/inbound', [SmsWebhookController::class, 'inbound']);
 
-Route::get('/', function () {
-    return auth()->check()
-        ? redirect()->route('dashboard')
-        : redirect()->route('login');
-});
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+Route::get('/funding', [LandingController::class, 'funding'])->name('landing.funding');
+Route::get('/team', [LandingController::class, 'team'])->name('landing.team');
+Route::get('/news', [LandingController::class, 'news'])->name('landing.news');
+Route::get('/news/{slug}', [LandingController::class, 'newsShow'])->name('landing.news.show');
+Route::get('/blog', [LandingController::class, 'blog'])->name('landing.blog');
+Route::get('/blog/{slug}', [LandingController::class, 'blogShow'])->name('landing.blog.show');
+Route::get('/careers', [LandingController::class, 'careers'])->name('landing.careers');
+Route::get('/careers/{slug}', [LandingController::class, 'careerShow'])->name('landing.careers.show');
+Route::get('/photo-credits', [LandingController::class, 'credits'])->name('landing.credits');
+Route::get('/terms', [LandingController::class, 'terms'])->name('landing.terms');
+Route::get('/privacy', [LandingController::class, 'privacy'])->name('landing.privacy');
+Route::get('/robots.txt', [LandingController::class, 'robots'])->name('landing.robots');
+Route::get('/sitemap.xml', [LandingController::class, 'sitemap'])->name('landing.sitemap');
+Route::get('/feed.xml', [LandingController::class, 'feed'])->name('landing.feed');
+Route::get('/llms.txt', [LandingController::class, 'llms'])->name('landing.llms');
+Route::post('/contact', [LandingController::class, 'storeContact'])
+    ->middleware('throttle:landing-contact')
+    ->name('landing.contact');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -69,6 +89,9 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/reports/{report}/export', [ReportController::class, 'export'])->name('reports.export');
 
     Route::get('/audit', [AuditLogController::class, 'index'])->name('audit.index');
+
+    Route::get('/contact-messages', [ContactMessageController::class, 'index'])->name('contact-messages.index');
+    Route::get('/contact-messages/{contactMessage}', [ContactMessageController::class, 'show'])->name('contact-messages.show');
 
     Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
     Route::get('/staff/create', [StaffController::class, 'create'])->name('staff.create');
@@ -212,6 +235,12 @@ Route::middleware('auth')->group(function (): void {
         Route::get('consent/{consent_text}/edit', [ConsentTextController::class, 'edit'])->name('consent.edit');
         Route::put('consent/{consent_text}', [ConsentTextController::class, 'update'])->name('consent.update');
         Route::post('consent/{consent_text}/approve', [ConsentTextController::class, 'approve'])->name('consent.approve');
+
+        Route::get('website', [WebsiteSettingController::class, 'edit'])->name('website.edit');
+        Route::put('website', [WebsiteSettingController::class, 'update'])->name('website.update');
+        Route::resource('members', WebsiteMemberController::class)->except(['show'])->parameters(['members' => 'member']);
+        Route::resource('posts', WebsitePostController::class)->except(['show']);
+        Route::resource('jobs', WebsiteJobController::class)->except(['show']);
 
         Route::get('system', [SystemSettingController::class, 'index'])->name('system.index');
         Route::put('system', [SystemSettingController::class, 'update'])->name('system.update');

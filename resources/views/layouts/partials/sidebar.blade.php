@@ -6,6 +6,10 @@
         ['can' => 'roles.manage', 'route' => 'settings.roles.index', 'label' => __('settings.roles'), 'match' => 'settings.roles.*', 'icon' => 'bi-shield-lock'],
         ['can' => 'languages.manage', 'route' => 'settings.languages.index', 'label' => __('settings.languages'), 'match' => 'settings.languages.*', 'icon' => 'bi-translate'],
         ['can' => 'settings.manage', 'route' => 'settings.consent.index', 'label' => __('settings.consent'), 'match' => 'settings.consent.*', 'icon' => 'bi-file-earmark-check'],
+        ['can' => 'settings.manage', 'route' => 'settings.website.edit', 'label' => __('settings.website'), 'match' => 'settings.website.*', 'icon' => 'bi-globe'],
+        ['can' => 'settings.manage', 'route' => 'settings.members.index', 'label' => __('settings.members'), 'match' => 'settings.members.*', 'icon' => 'bi-person-badge'],
+        ['can' => 'settings.manage', 'route' => 'settings.posts.index', 'label' => __('settings.posts'), 'match' => 'settings.posts.*', 'icon' => 'bi-newspaper'],
+        ['can' => 'settings.manage', 'route' => 'settings.jobs.index', 'label' => __('settings.jobs'), 'match' => 'settings.jobs.*', 'icon' => 'bi-briefcase'],
         ['can' => 'settings.manage', 'route' => 'settings.system.index', 'label' => __('settings.system'), 'match' => 'settings.system.*', 'icon' => 'bi-sliders'],
         ['can' => 'lookups.manage', 'route' => 'settings.lookups.index', 'label' => __('settings.lookups'), 'match' => 'settings.lookups.*', 'icon' => 'bi-list-ul'],
         ['can' => 'schedule_templates.manage', 'route' => 'settings.schedules.index', 'label' => __('settings.schedules'), 'match' => 'settings.schedules.*', 'icon' => 'bi-calendar2-week'],
@@ -119,6 +123,14 @@
                         <a href="{{ route('audit.index') }}" class="nav-link {{ request()->routeIs('audit.*') ? 'active' : '' }}">
                             <i class="nav-icon bi bi-journal-text"></i>
                             <p>{{ __('reports.audit') }}</p>
+                        </a>
+                    </li>
+                @endcan
+                @can('viewAny', \App\Models\ContactMessage::class)
+                    <li class="nav-item">
+                        <a href="{{ route('contact-messages.index') }}" class="nav-link {{ request()->routeIs('contact-messages.*') ? 'active' : '' }}">
+                            <i class="nav-icon bi bi-envelope"></i>
+                            <p>{{ __('landing.admin_messages') }}</p>
                         </a>
                     </li>
                 @endcan

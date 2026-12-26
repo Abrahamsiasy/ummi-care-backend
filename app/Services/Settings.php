@@ -118,6 +118,18 @@ class Settings
             'branding.favicon_path' => null,
             'branding.primary_color' => '#0d6efd',
             'branding.sidebar_color' => '#343a40',
+            'website.contact_email' => '',
+            'website.contact_phone' => '',
+            'website.address' => '',
+            'website.city' => '',
+            'website.country' => 'South Sudan',
+            'website.organisation' => '',
+            'website.terms' => '',
+            'website.privacy' => '',
+            'website.show_members_on_home' => true,
+            'website.show_members_in_nav' => false,
+            'website.seo_title' => '',
+            'website.seo_description' => '',
         ];
     }
 
